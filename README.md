@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-nine small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -71,6 +71,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 27 | Can agents act on a message, check it and agree on a charging site? | [rendezvous.py](rendezvous.py) | [Missions](rendezvous.csv), [choices](rendezvous_choices.csv), [differences](rendezvous_pairs.csv) |
 | 28 | Can two agents negotiate roles and revise a failed plan? | [bargain.py](bargain.py) | [Tasks](bargain.csv), [training](bargain_learning.csv), [differences](bargain_pairs.csv) |
 | 29 | Can a planner combine new moves with remembered sequences and recover from a blocked route? | [synthesis.py](synthesis.py) | [Tasks](synthesis.csv), [differences](synthesis_pairs.csv) |
+| 30 | Can carriers learn passage rules by trying marked paths and apply them on new maps? | [rules.py](rules.py) | [Tasks](rules.csv), [practice](rules_learning.csv), [differences](rules_pairs.csv) |
+
+## Learning travel rules
+
+Run **rules.cmd** or **python rules.py --watch**. Each path has one of six numbered markings. Watch two carriers try moves on a practice map, then deliver a battery on a different map. Each cell in the table records what happened when that carrier tried that marking.
+
+Press **D** to pause just after B fails to move from 10 to 6. Press **N** to step through the detour or **Space** to play. **F** switches between updating the rules and keeping the practice table fixed, restarting at the first delivery action. **T** skips practice. **M** cycles through methods, **Left/Right** change tasks, **G** changes sets and **R** replays.
+
+![B learns that marking 1 blocks its movement. A can still traverse paths with the same marking.](rules_preview.png)
+
+With ten practice moves, targeting unknown rules solved 1,110 of 2,048 deliveries, compared with 1,065 after a random walk. The two methods averaged 0.58 and 1.08 failed moves per delivery. With complete access information, 1,151 deliveries were possible within 16 actions. The planner knows that each carrier's access depends on the marking. It learns the twelve table entries through observation.
 
 ## Plan synthesis and repair
 
@@ -294,6 +305,7 @@ python grammar.py
 python rendezvous.py
 python bargain.py
 python synthesis.py
+python rules.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -341,3 +353,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 28단계는 **bargain.cmd**로 실행합니다. 첫 팀에서 오른쪽 화살표를 일곱 번 누르면 충전소가 고장난 뒤 다른 계획을 합의하는 8번 과제가 나옵니다. M은 조건 변경, G는 다음 팀, 스페이스는 일시 정지, N은 한 단계 진행, R은 재시작, Esc는 종료입니다.
 
 29단계는 **synthesis.cmd**로 실행합니다. D를 누르면 6번과 7번 사이의 통로가 막혀 우회하는 사례가 나옵니다. 금색 점은 이동 계획, 금색 밑줄은 기억에서 가져온 행동입니다. 좌우 화살표는 과제 변경, M은 조건 비교, G는 다음 세트, 스페이스는 일시 정지, N은 한 행동 진행, R은 재시작, Esc는 종료입니다.
+
+30단계는 **rules.cmd**로 실행합니다. D를 누르면 B가 1번 표식의 통로를 지나지 못한 직후에 멈춥니다. F로 규칙표 갱신 여부를 바꾸고 N으로 한 행동씩 비교해 보세요. T는 연습 건너뛰기, M은 조건 비교, 좌우 화살표는 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
