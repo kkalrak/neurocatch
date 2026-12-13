@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-three small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-four small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -65,6 +65,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 21 | Can selection improve survival on unseen islands? | [evolve.py](evolve.py) | [Populations](evolve.csv), [paired control](evolve_twins.csv) |
 | 22 | Do observation and accurate reporting help competitors survive? | [social.py](social.py) | [Shared islands](social.csv), [paired differences](social_pairs.csv) |
 | 23 | Does remembering individual partners favor reciprocal sharing? | [reciprocity.py](reciprocity.py) | [Encounters](reciprocity.csv), [paired differences](reciprocity_pairs.csv) |
+| 24 | Does needing a partner favor sharing energy? | [interlock.py](interlock.py) | [Power exchange](interlock.csv), [paired differences](interlock_pairs.csv) |
+
+## Power exchange
+
+Run **interlock.cmd** or **python interlock.py --watch**. At each station, one agent can spend 2 energy to release 16 to a partner. The recipient can keep all 16 or return 8. The two groups swap roles each round. Press **T** to switch between energy and private trust scores. **Space** pauses, **N** steps once and **M** replays the same trial up to the current round under another condition. Use the arrow keys for other trials, **G** for the next group and **R** to restart.
+
+![Four stations with two successful exchanges and two idle switches in round nine](interlock_preview.png)
+
+After a 128-group pilot, we evaluated 256 new groups. In the two-person environment, survival after 12 generations of selection reached 36.07% versus 25.56% for random breeding. The share of available station rounds with both a press and a return was 17.14% versus 17.88%. Selection improved survival without a clear increase in completed exchanges. In the same environment, forcing an equal split raised survival to 45.39%. Only survival time and remaining energy affected reproduction.
 
 ## Partner memory
 
@@ -232,6 +241,7 @@ python organism.py
 python evolve.py
 python social.py
 python reciprocity.py
+python interlock.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -267,3 +277,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 22단계는 **social.cmd**로 실행합니다. M은 같은 섬에서 실험 조건 전환, 오른쪽 화살표는 다음 섬, R은 재시작, 스페이스는 일시 정지, N은 한 스텝 진행, Esc는 종료입니다.
 
 23단계는 **reciprocity.cmd**로 실행합니다. 신뢰도 표의 행은 평가하는 개체, 열은 평가받는 개체입니다. M으로 조건을 바꾸면 첫 섬부터 다시 시작합니다. 오른쪽 화살표는 현재 섬을 끝까지 계산하고 다음 섬으로 넘어갑니다. G는 다음 집단, R은 재시작, 스페이스는 일시 정지, N은 한 스텝 진행, Esc는 종료입니다.
+
+24단계는 **interlock.cmd**로 실행합니다. 스페이스로 멈춘 뒤 M을 누르면 같은 회차까지 다른 조건으로 다시 계산합니다. T는 신뢰도와 에너지 전환, 좌우 화살표는 시험 변경, G는 다음 집단, R은 재시작, N은 한 라운드 진행, Esc는 종료입니다.
