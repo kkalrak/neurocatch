@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in fourteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -55,6 +55,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 11 | Can curiosity ignore unpredictable noise? | [curiosity.py](curiosity.py) | [Signals](curiosity_lab.csv), [stress test](curiosity_stress.csv), [play](curiosity.csv) |
 | 12 | Is this a noisy observation or a return to a familiar regime? | [meta.py](meta.py) | [Signals](meta_lab.csv), [play](meta.csv) |
 | 13 | Can two probes reveal a familiar function in a new shape? | [concepts.py](concepts.py) | [Transfer](concepts.csv) |
+| 14 | Can familiar transformations explain an unseen rule? | [compose.py](compose.py) | [Composition](compose.csv) |
+
+## Compositional inference and planning
+
+Run **compose.cmd** or **python compose.py --watch**. **N** changes the task type, **D** switches between search depths three and four on the same task, **Right** advances, **Space** pauses and **Esc** exits.
+
+![Three visual probes identify the hidden sequence D, D, E. The agent then plans a three-step path using X, A, A.](compose_preview.png)
+
+The agent learns five transformation tables from image pairs. It enumerates possible sequences, selects three informative inputs, then predicts the remaining 13 outputs. A separate planner searches for a path of at most four actions using A, B and the inferred rule X.
+
+For four-rule tasks, increasing search depth from three to four improved held-out accuracy from 8.38% to 99.72%. It also reduced the rejection rate for unrelated rules from 96% to 78%. The composition operator and the search limit are supplied by the experimenter. See the [Korean methods and controls](EXPERIMENTS.ko.md).
 
 ## Concept transfer
 
@@ -122,6 +133,7 @@ python integrated.py
 python curiosity.py
 python meta.py
 python concepts.py
+python compose.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -137,3 +149,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 12단계는 **meta.cmd**를 실행하세요. 400번 이동한 뒤 조작 방향이 반전되고 800번 이후 원래 방향으로 돌아옵니다. 학습률과 정밀도, 기억을 불러온 횟수가 표시됩니다.
 
 13단계는 **concepts.cmd**를 실행하세요. N은 기존 규칙과 새 규칙 전환, 오른쪽 화살표는 다음 물체, 스페이스는 일시 정지, Esc는 종료입니다.
+
+14단계는 **compose.cmd**로 실행합니다. N은 과제 전환, D는 같은 문제의 탐색 깊이 변경, 오른쪽 화살표는 다음 문제, 스페이스는 일시 정지, Esc는 종료입니다.

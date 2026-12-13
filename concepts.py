@@ -4,7 +4,7 @@ import math
 import random
 from collections import Counter
 from statistics import mean
-from sense import ROOT, components, pg, watch
+from sense import ROOT, components, g, pg, watch
 
 KEYS=tuple(range(8))
 DIRECTIONS=((0,-1),(1,0),(0,1),(-1,0))
