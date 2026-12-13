@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in seventeen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in eighteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -59,6 +59,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 15 | Can interventions reveal a compact acceleration law? | [discover.py](discover.py) | [Discovery](discover.csv), [validation](discover_audit.csv) |
 | 16 | Can a search process build and reuse nonlinear expressions? | [expand.py](expand.py) | [Search and transfer](expand.csv) |
 | 17 | Can a bounded library of past expressions reduce sampling? | [continual.py](continual.py) | [Continual learning](continual.csv) |
+| 18 | When should the agent trust a prediction or collect more data? | [reflect.py](reflect.py) | [Decisions](reflect.csv), [trace](reflect_trace.csv), [matched budgets](reflect_shuffle.csv) |
+
+## Learning when to ask for more observations
+
+Run **reflect.cmd** or **python reflect.py --watch**. Press **Space** to reveal the independent evaluation, **Right** for another world and **Esc** to exit. The demo loads the fitted reliability model from reflect_weights.json and saves its own expression library in reflect_memory.json.
+
+![The agent collects 48 observations before accepting a cubic model. The independent error is shown after the decision.](reflect_preview.png)
+
+A logistic model estimates the probability of achieving extrapolation RMSE below 0.15. It is trained on 304 simulated worlds and tested on 304 different worlds from the same families. The agent chooses between a fresh fit and a memory-enabled fit, stopping at 80% estimated success or 48 observations. It succeeded on 223 of 304 tasks (73.4%). Shuffling the same sample budgets across tasks averaged 64.4%. Of 232 high-confidence predictions, 36 still missed the target. The benchmark is a reliability experiment on simulated regression tasks.
 
 ## Continual learning across simulated worlds
 
@@ -168,6 +177,7 @@ python compose.py
 python discover.py
 python expand.py
 python continual.py
+python reflect.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -191,3 +201,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 16단계는 **expand.cmd**로 실행합니다. N은 법칙 변경, 오른쪽 화살표는 시드 변경, M은 이전 표현식 재사용, S는 관측 수 전환, R은 다시 보기입니다.
 
 17단계는 **continual.cmd**로 실행합니다. 오른쪽 화살표로 다음 환경으로 이동하고 스페이스로 자동 진행을 전환합니다. 각 환경의 처리가 끝나면 기억을 저장합니다. Esc로 종료합니다.
+
+18단계는 **reflect.cmd**를 실행합니다. 스페이스로 독립 평가 결과를 공개하고 오른쪽 화살표로 다음 환경에 진입합니다. Esc로 종료합니다.

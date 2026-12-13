@@ -144,13 +144,13 @@ def fit_terms(x,y,trees,cache):
     return Model(terms,w,float(loo))
 
 
-def learn(lib,method,X,y,cold_cache=None):
+def learn(lib,method,X,y,cold_cache=None,*,budgets=BUDGETS,commit=True):
     # A fresh final quarter checks each decision before memory is modified.
     if cold_cache is None:
         cold_cache={}
     attempts=[]
     rejected=set()
-    for n in BUDGETS:
+    for n in budgets:
         split=n*3//4
         x,z=X[:split],y[:split]
         cache={}
@@ -191,7 +191,7 @@ def learn(lib,method,X,y,cold_cache=None):
             break
         if trees in stored:
             rejected.update(trees)
-    if method not in ('scratch','fresh_pair'):
+    if commit and method not in ('scratch','fresh_pair'):
         lib.update(trees,accepted,rejected-set(trees if accepted else ()))
     # Refit the selected structure on all paid observations.
     fitted=fit_terms(X[:n],y[:n],trees,{})
