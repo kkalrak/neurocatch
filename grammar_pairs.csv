@@ -1,0 +1,13 @@
+left,right,difference_pp,low95,high95,wins,ties,losses
+sparse,plain,49.4141,45.8008,53.0273,125,3,0
+sparse,fresh,-2.2949,-8.5449,3.9062,50,13,65
+sparse,holistic,64.6973,61.2305,68.1152,128,0,0
+sparse,scrambled,53.9551,51.0254,56.8848,128,0,0
+sparse,foreign,64.0625,60.4492,67.627,128,0,0
+translate_4,foreign,25.9766,22.3145,29.8828,116,12,0
+translate_8,foreign,37.4023,33.0078,41.8457,118,9,1
+translate_16,foreign,40.9668,36.6699,45.3125,123,4,1
+translate_32,foreign,43.8965,39.6484,48.0957,122,6,0
+translate_32,lookup,43.1641,39.0137,47.3145,123,5,0
+translate_32,plain_translate,42.041,37.6465,46.3867,121,5,2
+sparse,translate_32,20.166,16.6016,23.9258,90,36,2

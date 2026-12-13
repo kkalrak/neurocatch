@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-five small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-six small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -67,6 +67,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 23 | Does remembering individual partners favor reciprocal sharing? | [reciprocity.py](reciprocity.py) | [Encounters](reciprocity.csv), [paired differences](reciprocity_pairs.csv) |
 | 24 | Does needing a partner favor sharing energy? | [interlock.py](interlock.py) | [Power exchange](interlock.csv), [paired differences](interlock_pairs.csv) |
 | 25 | Can agents agree on the meanings of arbitrary signals? | [signals.py](signals.py) | [Trials](signals.csv), [learning](signals_learning.csv), [paired differences](signals_pairs.csv) |
+| 26 | Can a three-symbol message describe a new combination? | [grammar.py](grammar.py) | [Results](grammar.csv), [generations](grammar_learning.csv), [messages](grammar_messages.csv), [differences](grammar_pairs.csv) |
+
+## Message structure and translation
+
+Run **grammar.cmd** or **python grammar.py --watch**. Each team learns to describe a place, action and state using three symbols from a four-symbol alphabet. Training includes 48 combinations. The other 16 are reserved for testing. Press **Left/Right** to change the example, **M** to toggle the penalty on connections between fields and symbol positions, **E** to vary the number of translation examples, **G** for the next pair of teams and **R** to reset.
+
+![Team A sends ABD for Dock, Wait, Low. Team B reads it correctly after translation to CBC.](grammar_preview.png)
+
+Across 128 independent pairs, the fifth generation decoded 65.48% of new combinations exactly with the penalty and 16.06% without it. The model favors simple mappings but assigns no particular order. Team B decoded 1.42% of team A's messages directly and 45.31% after fitting a translator on 32 paired examples. This is a fixed-length communication task with structured inputs and a shared training objective. It does not establish the spontaneous emergence of natural grammar.
 
 ## Signal lab
 
@@ -254,6 +263,7 @@ python social.py
 python reciprocity.py
 python interlock.py
 python signals.py
+python grammar.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -293,3 +303,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 24단계는 **interlock.cmd**로 실행합니다. 스페이스로 멈춘 뒤 M을 누르면 같은 회차까지 다른 조건으로 다시 계산합니다. T는 신뢰도와 에너지 전환, 좌우 화살표는 시험 변경, G는 다음 집단, R은 재시작, N은 한 라운드 진행, Esc는 종료입니다.
 
 25단계는 **signals.cmd**로 실행합니다. 첫 집단의 6라운드에서 발신자가 보낸 기호와 수신자가 고른 스위치를 비교해 보세요. 스페이스로 멈추고 M을 누르면 같은 시험에서 신호를 차단하거나 뒤섞을 수 있습니다. T는 신뢰도, G는 다음 집단, 좌우 화살표는 시험 변경, R은 재시작, N은 한 라운드 진행, Esc는 종료입니다.
+
+26단계는 **grammar.cmd**로 실행합니다. 좌우 화살표는 새 조합 전환, M은 연결 비용 유무 전환, E는 번역 예시 수 변경, G는 다음 집단 쌍, R은 초기화, Esc는 종료입니다. 미리보기는 G를 세 번, 오른쪽 화살표를 두 번 누르면 볼 수 있습니다.
