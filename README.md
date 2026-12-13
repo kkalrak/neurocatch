@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-four small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-five small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -66,6 +66,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 22 | Do observation and accurate reporting help competitors survive? | [social.py](social.py) | [Shared islands](social.csv), [paired differences](social_pairs.csv) |
 | 23 | Does remembering individual partners favor reciprocal sharing? | [reciprocity.py](reciprocity.py) | [Encounters](reciprocity.csv), [paired differences](reciprocity_pairs.csv) |
 | 24 | Does needing a partner favor sharing energy? | [interlock.py](interlock.py) | [Power exchange](interlock.csv), [paired differences](interlock_pairs.csv) |
+| 25 | Can agents agree on the meanings of arbitrary signals? | [signals.py](signals.py) | [Trials](signals.csv), [learning](signals_learning.csv), [paired differences](signals_pairs.csv) |
+
+## Signal lab
+
+Run **signals.cmd** or **python signals.py --watch**. Only the sender sees the correct switch and the privately assigned plan to share or keep the energy. Each pair can use one of four initially unlabelled signals. The table shows what was sent, what arrived and how the listener responded. The chart tracks the standard group's accuracy across generations. The matrix counts how many agents prefer each signal for each situation.
+
+![Group 1 uses B for the right switch whether the sender plans to share or keep the energy](signals_preview.png)
+
+After a pilot with 128 groups, we tested 256 fresh groups. Fifth-generation listeners identified the switch with 97.56% accuracy within their group and 48.62% with independently trained senders. Predicting a split reached only 57.15% within the group. Five generations of uninterrupted practice by the original agents gave 99.53% switch accuracy. The experiment demonstrates a learned convention in a two-switch task. Plans were sampled by the simulator and violations were scripted.
+
+Press **Space** to pause, **N** to step, **M** to compare conditions, **T** to inspect trust, **Left/Right** to change trials, **G** to change groups and **R** to replay.
 
 ## Power exchange
 
@@ -242,6 +253,7 @@ python evolve.py
 python social.py
 python reciprocity.py
 python interlock.py
+python signals.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -279,3 +291,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 23단계는 **reciprocity.cmd**로 실행합니다. 신뢰도 표의 행은 평가하는 개체, 열은 평가받는 개체입니다. M으로 조건을 바꾸면 첫 섬부터 다시 시작합니다. 오른쪽 화살표는 현재 섬을 끝까지 계산하고 다음 섬으로 넘어갑니다. G는 다음 집단, R은 재시작, 스페이스는 일시 정지, N은 한 스텝 진행, Esc는 종료입니다.
 
 24단계는 **interlock.cmd**로 실행합니다. 스페이스로 멈춘 뒤 M을 누르면 같은 회차까지 다른 조건으로 다시 계산합니다. T는 신뢰도와 에너지 전환, 좌우 화살표는 시험 변경, G는 다음 집단, R은 재시작, N은 한 라운드 진행, Esc는 종료입니다.
+
+25단계는 **signals.cmd**로 실행합니다. 첫 집단의 6라운드에서 발신자가 보낸 기호와 수신자가 고른 스위치를 비교해 보세요. 스페이스로 멈추고 M을 누르면 같은 시험에서 신호를 차단하거나 뒤섞을 수 있습니다. T는 신뢰도, G는 다음 집단, 좌우 화살표는 시험 변경, R은 재시작, N은 한 라운드 진행, Esc는 종료입니다.
