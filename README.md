@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in eighteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in nineteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -60,6 +60,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 16 | Can a search process build and reuse nonlinear expressions? | [expand.py](expand.py) | [Search and transfer](expand.csv) |
 | 17 | Can a bounded library of past expressions reduce sampling? | [continual.py](continual.py) | [Continual learning](continual.csv) |
 | 18 | When should the agent trust a prediction or collect more data? | [reflect.py](reflect.py) | [Decisions](reflect.csv), [trace](reflect_trace.csv), [matched budgets](reflect_shuffle.csv) |
+| 19 | Can an agent choose goals from local experience and abandon a failed goal? | [goals.py](goals.py) | [Goal selection](goals.csv) |
+
+## Goal selection on a partially observed island
+
+Run **goals.cmd** or **python goals.py --watch**. Press **M** to switch policies on the same map, **R** to replay, **Right** for another map, **Space** to pause or **Esc** to exit.
+
+![The agent abandons an exhausted station and plans a six-step route to an alternative supply.](goals_preview.png)
+
+There is no assigned destination. The agent sees its current cell and immediate neighbors, learns which stations replenish energy and proposes destinations for sampling, exploration or recovery. The initial supply fails after 100 steps. Only the viewer sees the outage notice. The agent must visit and sample the station to detect failure.
+
+On 100 outage maps, retiring a failed goal led to 98 survivors versus 15 when failed supplies stayed in memory. A fixed energy reserve also yielded 98 survivors. Skipping repeat investigations kept all 100 alive but identified only 1.99 of 12 signals on average, versus 11.77 for the adaptive policy. The drives and priorities are designed by the experimenter. Destinations and routes are selected online.
 
 ## Learning when to ask for more observations
 
@@ -178,6 +189,7 @@ python discover.py
 python expand.py
 python continual.py
 python reflect.py
+python goals.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -203,3 +215,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 17단계는 **continual.cmd**로 실행합니다. 오른쪽 화살표로 다음 환경으로 이동하고 스페이스로 자동 진행을 전환합니다. 각 환경의 처리가 끝나면 기억을 저장합니다. Esc로 종료합니다.
 
 18단계는 **reflect.cmd**를 실행합니다. 스페이스로 독립 평가 결과를 공개하고 오른쪽 화살표로 다음 환경에 진입합니다. Esc로 종료합니다.
+
+19단계는 **goals.cmd**를 실행합니다. M은 같은 지도에서 정책 전환, R은 재시작, 오른쪽 화살표는 다음 지도, 스페이스는 일시 정지, Esc는 종료입니다.
