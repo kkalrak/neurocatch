@@ -1,0 +1,10 @@
+left,right,difference_pp,low95,high95,wins,ties,losses
+reuse,cold,4.8828,4.0039,5.8105,106,1936,6
+reuse_small,cold_small,5.3223,4.3945,6.25,115,1927,6
+reuse_large,cold_large,1.9043,1.2207,2.6855,42,2003,3
+reuse,reuse_no_repair,9.6191,8.3496,10.9375,197,1851,0
+cold,no_repair,7.8125,6.6406,9.0332,160,1888,0
+cold,forget_fault,7.8125,6.6406,9.0332,160,1888,0
+cold,one_step,42.6758,40.6738,44.7754,881,1160,7
+reuse,replay,54.834,52.7832,56.8359,1123,925,0
+unlimited,oracle,-1.8555,-2.2949,-1.416,0,2010,38

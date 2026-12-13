@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-eight small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-nine small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -70,6 +70,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 26 | Can a three-symbol message describe a new combination? | [grammar.py](grammar.py) | [Results](grammar.csv), [generations](grammar_learning.csv), [messages](grammar_messages.csv), [differences](grammar_pairs.csv) |
 | 27 | Can agents act on a message, check it and agree on a charging site? | [rendezvous.py](rendezvous.py) | [Missions](rendezvous.csv), [choices](rendezvous_choices.csv), [differences](rendezvous_pairs.csv) |
 | 28 | Can two agents negotiate roles and revise a failed plan? | [bargain.py](bargain.py) | [Tasks](bargain.csv), [training](bargain_learning.csv), [differences](bargain_pairs.csv) |
+| 29 | Can a planner combine new moves with remembered sequences and recover from a blocked route? | [synthesis.py](synthesis.py) | [Tasks](synthesis.csv), [differences](synthesis_pairs.csv) |
+
+## Plan synthesis and repair
+
+Run **synthesis.cmd** or **python synthesis.py --watch**. Press **D** to watch A discover a blocked link, take a detour and hand the battery to B. Gold dots trace planned moves. Gold underlines mark actions taken from memory. Use **Left/Right** to change tasks, **M** to switch methods, **G** for the next set, **Space** to pause, **N** to step and **R** to replay.
+
+![After link 6–7 fails, A plans to travel via 10 and 11. The last three actions come from memory.](synthesis_preview.png)
+
+A central A* planner controls both agents using hand-coded action rules. It can try remembered endings at intermediate states, checking each action against the current map. With 16 actions and 240 model calls per task, this solved 1,127 of 2,048 held-out tasks (55.03%). Fresh search solved 1,027 (50.15%). Trying stored sequences only at the start solved four. Of 314 tasks where the planner using memory hit a blocked link, it recovered on 197. The experiment measures reuse of action sequences under a search budget. The planner already knows how each action works.
 
 ## Joint planning
 
@@ -284,6 +293,7 @@ python signals.py
 python grammar.py
 python rendezvous.py
 python bargain.py
+python synthesis.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -329,3 +339,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 27단계는 **rendezvous.cmd**로 실행합니다. C는 지정된 목표와 두 후보 중 선택 전환, M은 조건 비교, 좌우 화살표는 사례 변경, G는 다음 팀, 스페이스는 일시 정지, N은 한 스텝 진행, R은 재시작, Esc는 종료입니다. 첫 사례에서 C를 누르면 두 개체가 호수 충전소를 고르고 현장에서 동작을 수정합니다.
 
 28단계는 **bargain.cmd**로 실행합니다. 첫 팀에서 오른쪽 화살표를 일곱 번 누르면 충전소가 고장난 뒤 다른 계획을 합의하는 8번 과제가 나옵니다. M은 조건 변경, G는 다음 팀, 스페이스는 일시 정지, N은 한 단계 진행, R은 재시작, Esc는 종료입니다.
+
+29단계는 **synthesis.cmd**로 실행합니다. D를 누르면 6번과 7번 사이의 통로가 막혀 우회하는 사례가 나옵니다. 금색 점은 이동 계획, 금색 밑줄은 기억에서 가져온 행동입니다. 좌우 화살표는 과제 변경, M은 조건 비교, G는 다음 세트, 스페이스는 일시 정지, N은 한 행동 진행, R은 재시작, Esc는 종료입니다.
