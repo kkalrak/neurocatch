@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twelve small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -54,6 +54,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 10 | Can one agent infer its body, plan and adapt from the screen? | [integrated.py](integrated.py) | [Closed loop](integrated.csv) |
 | 11 | Can curiosity ignore unpredictable noise? | [curiosity.py](curiosity.py) | [Signals](curiosity_lab.csv), [stress test](curiosity_stress.csv), [play](curiosity.csv) |
 | 12 | Is this a noisy observation or a return to a familiar regime? | [meta.py](meta.py) | [Signals](meta_lab.csv), [play](meta.csv) |
+| 13 | Can two probes reveal a familiar function in a new shape? | [concepts.py](concepts.py) | [Transfer](concepts.csv) |
+
+## Concept transfer
+
+Run **concepts.cmd** or **python concepts.py --watch**. Press **N** to switch between familiar and unseen action rules, **Right** for another object, **Space** to pause, or **Esc** to exit.
+
+![Two observed responses narrow the candidate set to one. A new grid task tests the six remaining actions.](concepts_preview.png)
+
+The agent clusters objects by the directions they move when probed. It chooses two keys whose outcomes best distinguish the learned patterns. In 30 generated worlds, two active probes predicted the six remaining key effects with 100% accuracy for new shapes following familiar rules, 89.49% under noisy probes and 26.39% for entirely new rules. The last condition is near the four-direction chance level. The result demonstrates retrieval of familiar behavior from limited evidence. It does not demonstrate discovery of arbitrary unseen rules.
+
+In a separate grid task, probed keys are unavailable. The agent reached 249 of 360 familiar-rule goals. The remaining 111 were unreachable with the available keys even with a perfect model.
 
 ## Adaptive learning rates and context recall
 
@@ -110,6 +121,7 @@ python agency.py
 python integrated.py
 python curiosity.py
 python meta.py
+python concepts.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -123,3 +135,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 11단계는 **curiosity.cmd**로 실행합니다. 운동 명령에 대한 정보 이득과 탐색 때문에 바뀐 선택 횟수를 표시합니다. 통제 실험과 게임을 모두 재현하려면 python curiosity.py를 실행하세요.
 
 12단계는 **meta.cmd**를 실행하세요. 400번 이동한 뒤 조작 방향이 반전되고 800번 이후 원래 방향으로 돌아옵니다. 학습률과 정밀도, 기억을 불러온 횟수가 표시됩니다.
+
+13단계는 **concepts.cmd**를 실행하세요. N은 기존 규칙과 새 규칙 전환, 오른쪽 화살표는 다음 물체, 스페이스는 일시 정지, Esc는 종료입니다.
