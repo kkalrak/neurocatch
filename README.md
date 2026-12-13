@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in nineteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -61,6 +61,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 17 | Can a bounded library of past expressions reduce sampling? | [continual.py](continual.py) | [Continual learning](continual.csv) |
 | 18 | When should the agent trust a prediction or collect more data? | [reflect.py](reflect.py) | [Decisions](reflect.csv), [trace](reflect_trace.csv), [matched budgets](reflect_shuffle.csv) |
 | 19 | Can an agent choose goals from local experience and abandon a failed goal? | [goals.py](goals.py) | [Goal selection](goals.csv) |
+| 20 | Can an agent survive changing controls and supply outages? | [organism.py](organism.py) | [Living island](organism.csv) |
+
+## Living island
+
+Run **organism.cmd** or **python organism.py --watch**. Three numbered tracks move on a partially observed island. The agent must identify its own track, learn the motor mapping, find energy, plan fallback routes and reconsider old observations. Its input is a set of anonymous positions and local sensors. The display is for the viewer.
+
+![The island agent has inferred body 3 and is returning to verify an old observation](organism_preview.png)
+
+The main run saves to organism_memory.json every 50 actions and on exit. **Space** pauses. **Right** previews another map and **M** compares policies from the start of the current map. **S** explicitly replaces the main save with the current run. **Esc** exits without overwriting the main run from a preview. When energy runs out, start another map with **Right** and press **S** to keep it.
+
+On 50 maps the integrated policy survived 640 actions in 48 cases and visited 84.3% of walkable cells on average. Keeping stale signal memories yielded 49 survivors but lower coverage. Each benchmark starts fresh. No checkpoint or external account is needed.
 
 ## Goal selection on a partially observed island
 
@@ -190,6 +201,7 @@ python expand.py
 python continual.py
 python reflect.py
 python goals.py
+python organism.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -217,3 +229,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 18단계는 **reflect.cmd**를 실행합니다. 스페이스로 독립 평가 결과를 공개하고 오른쪽 화살표로 다음 환경에 진입합니다. Esc로 종료합니다.
 
 19단계는 **goals.cmd**를 실행합니다. M은 같은 지도에서 정책 전환, R은 재시작, 오른쪽 화살표는 다음 지도, 스페이스는 일시 정지, Esc는 종료입니다.
+
+20단계는 **organism.cmd**로 실행합니다. 스페이스는 일시 정지, 오른쪽 화살표는 다른 지도 미리 보기, M은 정책 전환, S는 현재 실행을 주 저장 파일로 지정, Esc는 종료입니다.
