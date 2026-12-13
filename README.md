@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-one small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -72,6 +72,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 28 | Can two agents negotiate roles and revise a failed plan? | [bargain.py](bargain.py) | [Tasks](bargain.csv), [training](bargain_learning.csv), [differences](bargain_pairs.csv) |
 | 29 | Can a planner combine new moves with remembered sequences and recover from a blocked route? | [synthesis.py](synthesis.py) | [Tasks](synthesis.csv), [differences](synthesis_pairs.csv) |
 | 30 | Can carriers learn passage rules by trying marked paths and apply them on new maps? | [rules.py](rules.py) | [Tasks](rules.csv), [practice](rules_learning.csv), [differences](rules_pairs.csv) |
+| 31 | Can changing one feature distinguish a cause from a correlated cue? | [causes.py](causes.py) | [Rules](causes.csv), [trials](causes_learning.csv), [tasks](causes_tasks.csv), [differences](causes_pairs.csv), [additional checks](causes_check.csv) |
+
+## Testing causes
+
+Run **causes.cmd** or **python causes.py --watch**. Press **D** to see a single change to Bars switch passage from B to A. Four candidate rules become two. Press **N** to see the next intervention isolate the rule. **F** compares with observations alone, **H** opens an unresolved case and **M** cycles through all four methods. Use **Left/Right** for other sets, **Space** to pause, **B** to step back and **R** to replay.
+
+![Changing Bars alone switches the carrier. The surviving two rules disagree on whether Arc or Tile matters.](causes_preview.png)
+
+Two of six binary features control which carrier can pass. During observation, two other features copy them perfectly. After six shared observations, the learner can flip one feature at a time to split the remaining predictions. It tests five additional settings. On 1,024 maps where the copies diverged, targeted experiments solved 734 deliveries and observation alone solved 534. On maps where the copies stayed aligned, both solved 682 of 1,024.
+
+Targeted experiments isolated the exact rule in all 128 main sets and 4,058 of 4,096 additional sets. This is a deterministic simulator with a predefined family of 164 possible rules. The 38 unresolved cases in the additional check show the limits of the trial budget.
 
 ## Learning travel rules
 
@@ -306,6 +317,7 @@ python rendezvous.py
 python bargain.py
 python synthesis.py
 python rules.py
+python causes.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -355,3 +367,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 29단계는 **synthesis.cmd**로 실행합니다. D를 누르면 6번과 7번 사이의 통로가 막혀 우회하는 사례가 나옵니다. 금색 점은 이동 계획, 금색 밑줄은 기억에서 가져온 행동입니다. 좌우 화살표는 과제 변경, M은 조건 비교, G는 다음 세트, 스페이스는 일시 정지, N은 한 행동 진행, R은 재시작, Esc는 종료입니다.
 
 30단계는 **rules.cmd**로 실행합니다. D를 누르면 B가 1번 표식의 통로를 지나지 못한 직후에 멈춥니다. F로 규칙표 갱신 여부를 바꾸고 N으로 한 행동씩 비교해 보세요. T는 연습 건너뛰기, M은 조건 비교, 좌우 화살표는 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+31단계는 **causes.cmd**로 실행합니다. D를 눌러 Bars 하나를 바꾼 결과를 보고 N으로 다음 실험을 진행해 보세요. F는 관찰만 한 경우와 비교, H는 가설이 두 개 남은 사례, M은 실험 방식 변경, 좌우 화살표는 세트 변경, B는 이전 실험, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
