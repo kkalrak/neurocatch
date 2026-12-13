@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neurocatch · 예측과 학습</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:5vh 5%;max-width:1030px;background:#10161d;color:#eef5f8;font:16px/1.6 "Malgun Gothic",sans-serif}
+small,b{color:#82efd2}small{letter-spacing:3px}h1{font-size:clamp(26px,4vw,42px);margin:10px 0;letter-spacing:-.05em}p{color:#abbac9;margin:6px 0 22px}
+main,nav{display:flex;gap:12px;flex-wrap:wrap}section{background:#19232e;border:1px solid #2e3c49;padding:20px;border-radius:16px;flex:1 1 320px;min-width:0}
+canvas{width:100%;display:block;margin:10px 0}button,select{background:#273747;border:none;color:white;padding:12px 15px;border-radius:9px;font:bold 15px sans-serif;cursor:pointer}button:first-of-type{background:#82efd2;color:#10161d}button:hover{filter:brightness(1.2)}nav{margin:22px 0}strong{font-size:30px}footer{color:#aebfcb;font-size:14px}#status{color:#ffd081}
+</style>
+<small>NEUROCATCH　 /　 LAB 01</small>
+<h1>예측 가능한 신호를 찾아서</h1>
+<p>공은 세 칸을 내려오며 벽에서 튕깁니다. 에이전트는 출발 위치와 방향을 보고 패들 위치를 한 번 선택합니다.</p>
+<nav><select id="mode" aria-label="실험 조건"><option value="active">정보 탐색 포함</option><option value="greedy">정보 탐색 제외</option><option value="blind">무관한 신호</option><option value="decoy">중앙 함정</option><option value="random">무작위 행동</option></select>
+<button id="run">학습 시작</button><button id="fast">+100회 학습</button><button id="reset">초기화</button></nav>
+<main><section>학습 횟수　<strong id="steps">0</strong><canvas id="court" width="720" height="420"></canvas><span id="status">시작 버튼을 누르세요</span></section>
+<section>학습을 멈췄을 때의 성공률　<b><strong id="rate"></strong></b><canvas id="plot" width="720" height="420"></canvas>전체 18가지 조건 평균 · 점선은 무작위 기준</section></main>
+<h3 id="label"></h3><p id="note"></p>
+<footer>시드 1 · 조건을 변경하면 처음부터 다시 학습합니다. 빠른 학습은 마지막 시행만 표시합니다. 그래프는 10회마다 평가하며 동점인 선택지는 같은 확률로 계산합니다.</footer>
+<script src="core.js"></script><script>
+const el=id=>document.getElementById(id),ctx=id=>el(id).getContext('2d')
+let lab,historyPoints,timer,frame
+const notes={
+active:'받으면 항상 신호 0, 놓치면 1~3 중 무작위 신호가 옵니다. 에이전트는 신호가 일정한 행동을 찾으며 아직 잘 모르는 행동도 시험합니다.',
+greedy:'신호 규칙은 같지만 새로운 정보를 얻는 데 가산점을 주지 않습니다.',
+blind:'성공해도 실패해도 1~3 중 무작위 신호가 옵니다. 신호에서 성공 여부를 알아낼 수 없습니다.',
+decoy:'중앙 패들을 선택하면 놓쳐도 항상 신호 2가 옵니다. 실패도 예측하기 쉬워서 중앙에 머물 수 있습니다.',
+random:'신호를 학습하지 않고 매번 아홉 위치 중 하나를 무작위로 고릅니다.'}
+function court(r,t){
+ const g=ctx('court');g.fillStyle='#101820';g.fillRect(0,0,720,420)
+ for(let i=1;i<9;i++){g.fillStyle='#22313e';g.fillRect(i*80,0,2,420)}
+ if(!r)return
+ g.fillStyle='#82efd2';g.fillRect(r.a*80+3,365,74,14)
+ for(let i=0;i<=t;i+=.125){
+ g.fillStyle=i===t?'#ffd081':'#755f42';g.beginPath();g.arc(40+80*ball(r.c,i),45+100*i,i===t?18:4,0,7);g.fill()}
+}
+function chart(){
+ const g=ctx('plot'),end=Math.max(1000,lab.n)
+ g.clearRect(0,0,720,420);g.font='23px sans-serif';g.fillStyle='#aebfcb'
+ for(let i=0;i<=4;i++){g.fillText(i*25+'%',0,359-80*i);g.fillRect(80,350-80*i,620,1)}
+ g.fillText('0',80,395);g.textAlign='right';g.fillText(end+'회',700,395);g.textAlign='left'
+ g.fillStyle='#ffd081';for(let j=80;j<700;j+=22)g.fillRect(j,350-320/9,12,3)
+ g.beginPath();historyPoints.forEach((v,i)=>g.lineTo(80+620*i*10/end,350-320*v));g.strokeStyle='#82efd2';g.lineWidth=5;g.stroke()
+ el('steps').textContent=lab.n;el('rate').textContent=(100*lab.evaluate()).toFixed(1)+'%'
+}
+function advance(n){
+ cancelAnimationFrame(frame);let r
+ for(let i=0;i<n;i++){r=lab.step();if(lab.n%10===0)historyPoints.push(lab.evaluate())}
+ chart();let start=performance.now()
+ function draw(){let t=n>1?3:Math.min(3,Math.floor((performance.now()-start)/24)/8)
+ court(r,t);el('status').textContent=t===3?(r.hit?'성공':'실패')+'　·　관측 신호 '+r.y:'공이 내려오는 중'
+ if(t<3)frame=requestAnimationFrame(draw)}
+ draw()
+}
+function stop(){clearInterval(timer);timer=null;el('run').textContent='학습 시작'}
+function reset(){stop();cancelAnimationFrame(frame);lab=new Lab(1,el('mode').value);historyPoints=[lab.evaluate()];chart();court({a:4,c:1},0);el('status').textContent='시작 버튼을 누르세요';el('note').textContent=notes[lab.mode];el('label').textContent=el('mode').selectedOptions[0].text}
+el('mode').onchange=el('reset').onclick=reset
+el('fast').onclick=()=>{stop();advance(100)}
+el('run').onclick=()=>{if(timer)return stop();el('run').textContent='일시 정지';advance(1);timer=setInterval(()=>advance(1),850)}
+reset()
+</script></html>

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env*
+*.tmp
+*.pkl
+*_memory.json
+experience.json
+.DS_Store
+.vscode/
+.idea/
+.pytest_cache/
