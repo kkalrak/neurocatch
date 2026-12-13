@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in nine small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in ten small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -14,14 +14,14 @@ In experiment 08, pink pixels mark a mismatch between the predicted and observed
 
 Download the repository and open **index.html** for the first experiment. It runs locally without a server. The browser interface is in Korean.
 
-For the Python experiments, use Python 3.14 and a desktop environment. The following commands run the latest demo on Windows in PowerShell.
+For the Python experiments, use Python 3.14 and a desktop environment. The following commands run the integrated demo on Windows in PowerShell.
 
 ~~~powershell
 git clone https://github.com/kkalrak/neurocatch.git
 cd neurocatch
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\sense.cmd
+.\integrated.cmd
 ~~~
 
 On macOS or Linux, from the repository root, use the virtual environment directly.
@@ -29,10 +29,12 @@ On macOS or Linux, from the repository root, use the virtual environment directl
 ~~~sh
 python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python sense.py --watch
+.venv/bin/python integrated.py --watch
 ~~~
 
-Press **Esc** to exit. Experiment 08 starts with empty memory and saves its learned motion statistics to sense_memory.json after an episode or on exit. Move that file aside to start fresh. The benchmark uses a separate model.
+Press **Esc** to exit. The integrated demo starts from scratch and saves motion estimates and event associations to integrated_memory.json. A green outline marks the inferred body. Orange lines show extrapolated motion. The controls reverse after 600 frames. The agent sees the rendered image including the score and lives display, and retains its own action history. It uses no pretrained checkpoint.
+
+For the side-by-side prediction demo pictured above, run **sense.cmd** or **python sense.py --watch**. Experiment 08 starts with empty memory and saves its learned motion statistics to sense_memory.json after an episode or on exit. Move that file aside to start fresh. The benchmark uses a separate model.
 
 ## Experiments
 
@@ -49,6 +51,13 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 07 | Can visual detections replace game coordinates? | [vision.py](vision.py) | [Detection](vision.csv) |
 | 08 | Can the agent predict pixels without object labels? | [sense.py](sense.py) | [Frame errors](sense.csv) |
 | 09 | Which object responds to my actions? | [agency.py](agency.py) | [Agency](agency.csv) |
+| 10 | Can one agent infer its body, plan and adapt from the screen? | [integrated.py](integrated.py) | [Closed loop](integrated.csv) |
+
+## Integrated agent
+
+Experiment 10 combines visual segmentation, action-response regression, spiking motor prediction and a short-horizon planner. Learned motion patterns are indexed by approximate shape and vertical direction. Changes in visible score and lives are associated with recently vanished tracks. Energy and damage objectives, numeric HUD templates and the attribution rules are supplied by the experimenter.
+
+Across ten 1,200-frame trials per condition, the agent with cross-episode memory took 0.2 hits per episode on average, compared with 1.3 when starting fresh. The highest mean score came from the fixed-drive control. The memory run uses one ordered sequence of seeds, so its episodes are dependent. See the [experiment notes](EXPERIMENTS.ko.md) for all six conditions and limitations.
 
 ## Which object do I control?
 
@@ -84,6 +93,7 @@ python dream.py
 python vision.py
 python sense.py
 python agency.py
+python integrated.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -91,3 +101,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 ## 한국어 실행 안내
 
 첫 번째 실험은 내려받은 폴더에서 **index.html**을 열면 됩니다. Windows에서는 위의 PowerShell 명령으로 가상환경을 만든 뒤 **sense.cmd**를 실행하세요. 왼쪽은 실제 화면이고 오른쪽은 예측 화면입니다. 분홍색은 틀린 픽셀, 주황색 사각형은 오차가 가장 큰 영역입니다. 9단계는 **agency.cmd**를 실행하세요. 초록색 테두리는 모델이 조작 대상으로 추정한 물체입니다. 실험별 설계와 대조군은 [한국어 연구 기록](EXPERIMENTS.ko.md)에 정리했습니다.
+
+10단계 통합 모델은 **integrated.cmd**를 실행하세요. 초록색은 자신의 몸으로 추정한 영역, 주황색은 예측한 이동 경로입니다. 600프레임 뒤에 좌우 조작이 바뀝니다. Esc로 종료하면 이동 통계와 사건의 연관성을 저장합니다.
