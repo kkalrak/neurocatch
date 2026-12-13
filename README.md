@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in sixteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in seventeen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -58,6 +58,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 14 | Can familiar transformations explain an unseen rule? | [compose.py](compose.py) | [Composition](compose.csv) |
 | 15 | Can interventions reveal a compact acceleration law? | [discover.py](discover.py) | [Discovery](discover.csv), [validation](discover_audit.csv) |
 | 16 | Can a search process build and reuse nonlinear expressions? | [expand.py](expand.py) | [Search and transfer](expand.csv) |
+| 17 | Can a bounded library of past expressions reduce sampling? | [continual.py](continual.py) | [Continual learning](continual.csv) |
+
+## Continual learning across simulated worlds
+
+Run **continual.cmd** or **python continual.py --watch**. Press **Right** for the next world, **Space** to toggle automatic progression and **Esc** to exit. The six-entry library persists in continual_memory.json after each world. The benchmark starts each sequence from empty memory and never touches this file.
+
+![A fresh search uses 48 observations. Combining two previously learned terms needs 24 in this example.](continual_preview.png)
+
+Across ten streams of 38 tasks, the agent with memory used 8,256 observations versus 10,464 for a fresh search that could also fit two nonlinear terms. The share of tasks with extrapolation RMSE below 0.15 rose from 52.6% to 66.3%. Most savings came from 80 tasks that explicitly combined recurring subexpressions. Memory also increased error on 73 of 380 tasks. The experiment measures samples, not wall time, and the library allows more candidate fits per step.
 
 ## Building expressions from prediction errors
 
@@ -158,6 +167,7 @@ python concepts.py
 python compose.py
 python discover.py
 python expand.py
+python continual.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -179,3 +189,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 15단계는 **discover.cmd**로 실행합니다. N은 가상 환경 변경, 오른쪽 화살표는 다음 시드, R은 다시 보기, 스페이스는 일시 정지, Esc는 종료입니다.
 
 16단계는 **expand.cmd**로 실행합니다. N은 법칙 변경, 오른쪽 화살표는 시드 변경, M은 이전 표현식 재사용, S는 관측 수 전환, R은 다시 보기입니다.
+
+17단계는 **continual.cmd**로 실행합니다. 오른쪽 화살표로 다음 환경으로 이동하고 스페이스로 자동 진행을 전환합니다. 각 환경의 처리가 끝나면 기억을 저장합니다. Esc로 종료합니다.
