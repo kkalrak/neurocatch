@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in fifteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in sixteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -57,6 +57,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 13 | Can two probes reveal a familiar function in a new shape? | [concepts.py](concepts.py) | [Transfer](concepts.csv) |
 | 14 | Can familiar transformations explain an unseen rule? | [compose.py](compose.py) | [Composition](compose.csv) |
 | 15 | Can interventions reveal a compact acceleration law? | [discover.py](discover.py) | [Discovery](discover.csv), [validation](discover_audit.csv) |
+| 16 | Can a search process build and reuse nonlinear expressions? | [expand.py](expand.py) | [Search and transfer](expand.csv) |
+
+## Building expressions from prediction errors
+
+Run **expand.cmd** or **python expand.py --watch**. Use **N** to change the law, **Right** for another seed, **M** to toggle transfer from a related world, **S** to toggle 12 or 48 observations and **R** to replay.
+
+![Expression search builds a nonlinear acceleration term in three rounds. The curve shows a slice through the model and the simulator.](expand_preview.png)
+
+The search starts with a linear model, generates expressions from addition, multiplication, sine and hyperbolic tangent, and prunes terms using validation error and a complexity cost. The displayed outer error uses independent points outside the training range. It never guides the search.
+
+With 48 observations, median outer RMSE on the nested law was 0.022 for the expanded search versus 1.241 for early pruning. For a cubic law the fixed polynomial baseline was more accurate (0.039 versus 0.093). Reusing a related expression helped 41 of 180 small-sample comparisons and hurt 9. The remaining 130 were ties. The search uses a predefined operator set and can add one nonlinear correction to a linear model.
 
 ## Discovering an equation in a simulated world
 
@@ -146,6 +157,7 @@ python meta.py
 python concepts.py
 python compose.py
 python discover.py
+python expand.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -165,3 +177,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 14단계는 **compose.cmd**로 실행합니다. N은 과제 전환, D는 같은 문제의 탐색 깊이 변경, 오른쪽 화살표는 다음 문제, 스페이스는 일시 정지, Esc는 종료입니다.
 
 15단계는 **discover.cmd**로 실행합니다. N은 가상 환경 변경, 오른쪽 화살표는 다음 시드, R은 다시 보기, 스페이스는 일시 정지, Esc는 종료입니다.
+
+16단계는 **expand.cmd**로 실행합니다. N은 법칙 변경, 오른쪽 화살표는 시드 변경, M은 이전 표현식 재사용, S는 관측 수 전환, R은 다시 보기입니다.
