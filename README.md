@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-one small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-two small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -63,6 +63,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 19 | Can an agent choose goals from local experience and abandon a failed goal? | [goals.py](goals.py) | [Goal selection](goals.csv) |
 | 20 | Can an agent survive changing controls and supply outages? | [organism.py](organism.py) | [Living island](organism.csv) |
 | 21 | Can selection improve survival on unseen islands? | [evolve.py](evolve.py) | [Populations](evolve.csv), [paired control](evolve_twins.csv) |
+| 22 | Do observation and accurate reporting help competitors survive? | [social.py](social.py) | [Shared islands](social.csv), [paired differences](social_pairs.csv) |
+
+## Shared island
+
+Run **social.cmd** or **python social.py --watch**. Eight agents compete for limited refills. M cycles through eight conditions on the same map. Right advances to the next held-out map, R restarts, Space pauses and N steps once. Only the viewer sees the complete map labels and the accuracy of every report.
+
+![Eight agents sharing an island with a public report log](social_preview.png)
+
+In 64 runs of four unseen maps, observing nearby station use raised survival from 22.4% to 34.4% with radio off. Broadcasting every result accurately also gave 34.4%. Inverting every report gave 30.7%. Selection and random breeding both yielded 33.5% survival. We found no clear increase in accurate sharing under selection. Reporting and trust rules were programmed. Only the probabilities of speaking and telling the truth evolved.
 
 ## Generations
 
@@ -212,6 +221,7 @@ python reflect.py
 python goals.py
 python organism.py
 python evolve.py
+python social.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -243,3 +253,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 20단계는 **organism.cmd**로 실행합니다. 스페이스는 일시 정지, 오른쪽 화살표는 다른 지도 미리 보기, M은 정책 전환, S는 현재 실행을 주 저장 파일로 지정, Esc는 종료입니다.
 
 21단계는 **evolve.cmd**로 실행합니다. M으로 번식 방식을 바꾸고 방향키 오른쪽으로 다음 세대로 넘어갑니다.
+
+22단계는 **social.cmd**로 실행합니다. M은 같은 섬에서 실험 조건 전환, 오른쪽 화살표는 다음 섬, R은 재시작, 스페이스는 일시 정지, N은 한 스텝 진행, Esc는 종료입니다.
