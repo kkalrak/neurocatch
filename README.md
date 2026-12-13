@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-seven small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-eight small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -69,6 +69,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 25 | Can agents agree on the meanings of arbitrary signals? | [signals.py](signals.py) | [Trials](signals.csv), [learning](signals_learning.csv), [paired differences](signals_pairs.csv) |
 | 26 | Can a three-symbol message describe a new combination? | [grammar.py](grammar.py) | [Results](grammar.csv), [generations](grammar_learning.csv), [messages](grammar_messages.csv), [differences](grammar_pairs.csv) |
 | 27 | Can agents act on a message, check it and agree on a charging site? | [rendezvous.py](rendezvous.py) | [Missions](rendezvous.csv), [choices](rendezvous_choices.csv), [differences](rendezvous_pairs.csv) |
+| 28 | Can two agents negotiate roles and revise a failed plan? | [bargain.py](bargain.py) | [Tasks](bargain.csv), [training](bargain_learning.csv), [differences](bargain_pairs.csv) |
+
+## Joint planning
+
+Run **bargain.cmd** or **python bargain.py --watch**. Each agent knows its own energy costs. It proposes a station, a pad assignment and who acts first. Both proposals must match to attempt a charge. The display shows both private views and replays successful plans. Use **Left/Right** to change tasks, **M** for controls, **G** for another team, **Space** to pause, **N** to step and **R** to replay.
+
+![In task 8, Hill fails and the agents agree on Cave with A on the left and acting first.](bargain_preview.png)
+
+Across 64 independently trained teams on 8,192 new tasks, the learned policy succeeded in 35.13% of cases. Disabling the memory of rejected and failed plans reduced success to 22.40%. A hand-coded ranked negotiation rule scored 33.72% overall and did better during outages. The agents use a shared, learned scoring rule over 16 predefined proposals. Negotiation uses exact plan IDs so language errors are excluded.
 
 ## Rendezvous
 
@@ -274,6 +283,7 @@ python interlock.py
 python signals.py
 python grammar.py
 python rendezvous.py
+python bargain.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -317,3 +327,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 26단계는 **grammar.cmd**로 실행합니다. 좌우 화살표는 새 조합 전환, M은 연결 비용 유무 전환, E는 번역 예시 수 변경, G는 다음 집단 쌍, R은 초기화, Esc는 종료입니다. 미리보기는 G를 세 번, 오른쪽 화살표를 두 번 누르면 볼 수 있습니다.
 
 27단계는 **rendezvous.cmd**로 실행합니다. C는 지정된 목표와 두 후보 중 선택 전환, M은 조건 비교, 좌우 화살표는 사례 변경, G는 다음 팀, 스페이스는 일시 정지, N은 한 스텝 진행, R은 재시작, Esc는 종료입니다. 첫 사례에서 C를 누르면 두 개체가 호수 충전소를 고르고 현장에서 동작을 수정합니다.
+
+28단계는 **bargain.cmd**로 실행합니다. 첫 팀에서 오른쪽 화살표를 일곱 번 누르면 충전소가 고장난 뒤 다른 계획을 합의하는 8번 과제가 나옵니다. M은 조건 변경, G는 다음 팀, 스페이스는 일시 정지, N은 한 단계 진행, R은 재시작, Esc는 종료입니다.
