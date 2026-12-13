@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in ten small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in eleven small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -52,6 +52,13 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 08 | Can the agent predict pixels without object labels? | [sense.py](sense.py) | [Frame errors](sense.csv) |
 | 09 | Which object responds to my actions? | [agency.py](agency.py) | [Agency](agency.csv) |
 | 10 | Can one agent infer its body, plan and adapt from the screen? | [integrated.py](integrated.py) | [Closed loop](integrated.csv) |
+| 11 | Can curiosity ignore unpredictable noise? | [curiosity.py](curiosity.py) | [Signals](curiosity_lab.csv), [stress test](curiosity_stress.csv), [play](curiosity.csv) |
+
+## Curiosity and unpredictable noise
+
+Run **curiosity.cmd** or **python curiosity.py --watch** to see the agent explore its motor responses. The display shows the maximum information bonus in nats and how often it changed a choice. Press Esc to save the episode memory. Each episode re-estimates its action mapping.
+
+In a separate controlled experiment with 24 signal sources, expected information gain identified 99.42% of sources using 89.8 observations on average. The model assumes that each source is constant or uniformly random. Introducing a 5% error rate into the constant sources reduced accuracy to 88.21%. In the game, average scores were 164 with information gain and 165 with the previous 4% random exploration policy. These ten trials per condition show no clear scoring advantage.
 
 ## Integrated agent
 
@@ -94,6 +101,7 @@ python vision.py
 python sense.py
 python agency.py
 python integrated.py
+python curiosity.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -103,3 +111,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 첫 번째 실험은 내려받은 폴더에서 **index.html**을 열면 됩니다. Windows에서는 위의 PowerShell 명령으로 가상환경을 만든 뒤 **sense.cmd**를 실행하세요. 왼쪽은 실제 화면이고 오른쪽은 예측 화면입니다. 분홍색은 틀린 픽셀, 주황색 사각형은 오차가 가장 큰 영역입니다. 9단계는 **agency.cmd**를 실행하세요. 초록색 테두리는 모델이 조작 대상으로 추정한 물체입니다. 실험별 설계와 대조군은 [한국어 연구 기록](EXPERIMENTS.ko.md)에 정리했습니다.
 
 10단계 통합 모델은 **integrated.cmd**를 실행하세요. 초록색은 자신의 몸으로 추정한 영역, 주황색은 예측한 이동 경로입니다. 600프레임 뒤에 좌우 조작이 바뀝니다. Esc로 종료하면 이동 통계와 사건의 연관성을 저장합니다.
+
+11단계는 **curiosity.cmd**로 실행합니다. 운동 명령에 대한 정보 이득과 탐색 때문에 바뀐 선택 횟수를 표시합니다. 통제 실험과 게임을 모두 재현하려면 python curiosity.py를 실행하세요.

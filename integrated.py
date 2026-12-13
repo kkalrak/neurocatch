@@ -126,9 +126,17 @@ class Agent:
                     key,_ = min(losses,key=lambda item:abs(item[1].centerx-x)+abs(item[1].centery-y))
                     self.memory.associate(key,0,1)
 
+    def probe(self):
+        return self.rng.random()<0.04
+
+    def select(self, values, informative):
+        if not informative:
+            return self.rng.choice(ACTIONS)
+        return max((0,-1,1),key=values.get)
+
     def plan(self, width):
         self.paths = []
-        if self.mode=='random' or self.owner is None or self.rng.random()<0.04:
+        if self.mode=='random' or self.owner is None or self.probe():
             return self.rng.choice(ACTIONS)
         body = self.owner.rect
         x,y = body.center
@@ -160,8 +168,7 @@ class Agent:
                         if abs(r.centery+dt*vy-y)<body.h/2:
                             gap = abs(position(dt)-(r.centerx+dt*vx))
                             state[2] = max(state[2],bad/(bad+1)*max(0,1-gap/body.w))
-        if not any(v[1] or v[2] for v in options.values()):
-            return self.rng.choice(ACTIONS)
+        informative = any(v[1] or v[2] for v in options.values())
         need = (80-self.energy)/20
         cost = 2+self.damage/25
         if self.mode=='clamped':
@@ -169,7 +176,7 @@ class Agent:
         def utility(a):
             step,benefit,risk = options[a]
             return need*benefit-cost*risk-0.001*abs(step)
-        return max((0,-1,1),key=utility)
+        return self.select({a:utility(a) for a in ACTIONS}, informative)
 
     def choose(self, screen):
         self.frame += 1
@@ -191,18 +198,20 @@ def display(agent):
            f'Patterns {len(agent.memory.motion)}    Associations {len(agent.memory.effects)}']
     for j,line in enumerate(lines):
         g.screen.blit(g.small_font.render(line,True,g.WHITE),(10,8+j*22))
+    if hasattr(agent,"diagnostic"):
+        g.screen.blit(g.small_font.render(agent.diagnostic(),True,(243,200,104)),(10,76))
     pg.display.flip()
     g.clock.tick(60)
     return True
 
 
-def episode(seed,mode,mem,show=False,limit=1200):
+def episode(seed,mode,mem,show=False,limit=1200,agent_factory=Agent):
     random.seed(seed)
     bridge = Input()
     game = g.Game(bridge)
     move = game.player.move
     game.player.move = lambda a:move(-a if game.frame>600 else a)
-    agent = Agent(mem,seed,mode)
+    agent = agent_factory(mem,seed,mode)
     identified = correct = before = 0
     body_error = 0.
     quit_now = False
