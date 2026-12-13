@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in fourteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in fifteen small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -56,6 +56,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 12 | Is this a noisy observation or a return to a familiar regime? | [meta.py](meta.py) | [Signals](meta_lab.csv), [play](meta.csv) |
 | 13 | Can two probes reveal a familiar function in a new shape? | [concepts.py](concepts.py) | [Transfer](concepts.csv) |
 | 14 | Can familiar transformations explain an unseen rule? | [compose.py](compose.py) | [Composition](compose.csv) |
+| 15 | Can interventions reveal a compact acceleration law? | [discover.py](discover.py) | [Discovery](discover.csv), [validation](discover_audit.csv) |
+
+## Discovering an equation in a simulated world
+
+Run **discover.cmd** or **python discover.py --watch**. Press **N** to change the world, **Right** to change the seed, **R** to replay, **Space** to pause or **Esc** to exit.
+
+![Observed acceleration and the fitted formula in a cubic world, with the predicted and true position curves over 40 steps](discover_preview.png)
+
+The agent selects ten combinations of position, velocity and control, observes acceleration and fits sparse polynomial models. On 60 noisy worlds, it recovered the correct terms in 60 cases after seven adaptive experiments versus 50 with random experiments. Coefficients are estimates.
+
+When a cubic term was missing from the search space, a wrong formula could receive nearly all of the posterior weight. Six additional checks triggered expansion in 67 of 100 new cubic worlds. All 67 recovered the correct terms. The remaining 33 illustrate the limits of the threshold and the predefined formula library.
 
 ## Compositional inference and planning
 
@@ -134,6 +145,7 @@ python curiosity.py
 python meta.py
 python concepts.py
 python compose.py
+python discover.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -151,3 +163,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 13단계는 **concepts.cmd**를 실행하세요. N은 기존 규칙과 새 규칙 전환, 오른쪽 화살표는 다음 물체, 스페이스는 일시 정지, Esc는 종료입니다.
 
 14단계는 **compose.cmd**로 실행합니다. N은 과제 전환, D는 같은 문제의 탐색 깊이 변경, 오른쪽 화살표는 다음 문제, 스페이스는 일시 정지, Esc는 종료입니다.
+
+15단계는 **discover.cmd**로 실행합니다. N은 가상 환경 변경, 오른쪽 화살표는 다음 시드, R은 다시 보기, 스페이스는 일시 정지, Esc는 종료입니다.
