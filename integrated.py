@@ -70,16 +70,7 @@ class Agent:
         self.recent = deque(maxlen=3)
         self.changes = 0
 
-    def sense(self, screen):
-        score,lives = numbers(screen)
-        points,hurt = (0,0) if self.hud is None else (score-self.hud[0],self.hud[1]-lives)
-        self.hud = score,lives
-        self.energy = min(100,max(0,self.energy-0.11+0.8*points))
-        self.damage = min(100,max(0,self.damage-0.025+25*hurt))
-        _,rects = components(screen.subsurface((0,0,screen.get_width(),616)))
-        old = {t:t.rect for t in self.observer.tracks}
-        candidate,sign = self.observer.update(rects,self.action)
-        tracks = self.observer.tracks
+    def update_motor(self,old,candidate,tracks):
         if self.owner not in tracks:
             self.owner = None
         if self.owner is not None:
@@ -105,6 +96,18 @@ class Agent:
             dx = self.owner.rect.centerx-old[self.owner].centerx
             if dx or not self.action:
                 self.motor.learn(('motor',self.action),(dx>0)-(dx<0))
+
+    def sense(self, screen):
+        score,lives = numbers(screen)
+        points,hurt = (0,0) if self.hud is None else (score-self.hud[0],self.hud[1]-lives)
+        self.hud = score,lives
+        self.energy = min(100,max(0,self.energy-0.11+0.8*points))
+        self.damage = min(100,max(0,self.damage-0.025+25*hurt))
+        _,rects = components(screen.subsurface((0,0,screen.get_width(),616)))
+        old = {t:t.rect for t in self.observer.tracks}
+        candidate,sign = self.observer.update(rects,self.action)
+        tracks = self.observer.tracks
+        self.update_motor(old,candidate,tracks)
         for t in tracks:
             if t in old and t is not self.owner:
                 prev = old[t]

@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in eleven small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twelve small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -53,6 +53,13 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 09 | Which object responds to my actions? | [agency.py](agency.py) | [Agency](agency.csv) |
 | 10 | Can one agent infer its body, plan and adapt from the screen? | [integrated.py](integrated.py) | [Closed loop](integrated.csv) |
 | 11 | Can curiosity ignore unpredictable noise? | [curiosity.py](curiosity.py) | [Signals](curiosity_lab.csv), [stress test](curiosity_stress.csv), [play](curiosity.csv) |
+| 12 | Is this a noisy observation or a return to a familiar regime? | [meta.py](meta.py) | [Signals](meta_lab.csv), [play](meta.csv) |
+
+## Adaptive learning rates and context recall
+
+Run **meta.cmd** or **python meta.py --watch**. Controls reverse after 400 moves and return after 800. The display shows the update rate, estimated precision and number of recalls. The agent observes its own commands and screen changes. The switch schedule is available only to the simulator and evaluator.
+
+In 100 synthetic trials, a two-observation change detector switched incorrectly in 21 noisy trials. Requiring a match to a stored context for that fast switch reduced this to one trial. Reusing the stored estimate had little additional effect over using memory just to recognize a match. Both variants averaged 149 points across ten games. The update and retrieval rules are hand-designed.
 
 ## Curiosity and unpredictable noise
 
@@ -102,6 +109,7 @@ python sense.py
 python agency.py
 python integrated.py
 python curiosity.py
+python meta.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -113,3 +121,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 10단계 통합 모델은 **integrated.cmd**를 실행하세요. 초록색은 자신의 몸으로 추정한 영역, 주황색은 예측한 이동 경로입니다. 600프레임 뒤에 좌우 조작이 바뀝니다. Esc로 종료하면 이동 통계와 사건의 연관성을 저장합니다.
 
 11단계는 **curiosity.cmd**로 실행합니다. 운동 명령에 대한 정보 이득과 탐색 때문에 바뀐 선택 횟수를 표시합니다. 통제 실험과 게임을 모두 재현하려면 python curiosity.py를 실행하세요.
+
+12단계는 **meta.cmd**를 실행하세요. 400번 이동한 뒤 조작 방향이 반전되고 800번 이후 원래 방향으로 돌아옵니다. 학습률과 정밀도, 기억을 불러온 횟수가 표시됩니다.
