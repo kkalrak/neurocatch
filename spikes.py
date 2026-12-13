@@ -5,7 +5,8 @@ from statistics import mean
 
 
 class Predictor:
-    def __init__(self):
+    def __init__(self,rate=0.12):
+        self.rate = rate
         self.weights = {}
         self.spikes = 0
 
@@ -34,7 +35,7 @@ class Predictor:
         row = self.weights.setdefault(key, [0.18]*3)
         for i in range(3):
             sensory = int(i-1 == displacement)
-            row[i] = min(1, max(0, row[i]+0.12*(sensory-n[i]/12)))
+            row[i] = min(1, max(0, row[i]+self.rate*(sensory-n[i]/12)))
 
 
 def drive(net, gap, rng):

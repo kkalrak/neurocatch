@@ -88,13 +88,22 @@ class Habitat(Island):
 
 
 class Mind(Agent):
+    motor_rate=.12
+    reserve_scale=1.
+    curiosity=8.
+    retry=50
+    verification=55
+
+    def inspection_value(self,point):
+        return 12.
+
     def __init__(self,seed,mode):
         super().__init__(seed,'adaptive')
         self.policy=mode
         self.hypotheses={(i,k) for i in range(3) for k in range(4)}
         self.body=None
         self.rotation=None
-        self.motor=Predictor()
+        self.motor=Predictor(self.motor_rate)
         self.reorientations=0
         self.rotation_pending=False
         self.refreshed=0
@@ -113,7 +122,7 @@ class Mind(Agent):
             self.reorientations+=1
         self.rotation=rotation
         # Replay the inferred rigid rotation as a motor map for two spike outputs.
-        self.motor=Predictor()
+        self.motor=Predictor(self.motor_rate)
         for k in range(4):
             for axis,d in enumerate(DIRECTIONS[(k+rotation)%4]):
                 for _ in range(10):
@@ -213,7 +222,7 @@ class Mind(Agent):
             self.plan_costs.append((d+1+escape+1,q))
         self.reserve=0
         if costs:
-            self.reserve=min(22,self.plan_costs[0][0]-costs[0][0]+4)
+            self.reserve=min(22,round(self.reserve_scale*(self.plan_costs[0][0]-costs[0][0]+4)))
         if self.policy=='no_reserve':
             self.reserve=1
         urgent=costs and self.view.energy<=costs[0][0]+self.reserve
@@ -222,15 +231,15 @@ class Mind(Agent):
             d=len(paths[q])
             age=self.frame-self.tested.get(q,0)
             if q in self.failed:
-                if self.policy!='no_refresh' and (age>=50 or (not costs and age>=12)):
+                if self.policy!='no_refresh' and (age>=self.retry or (not costs and age>=12)):
                     options.append(Goal('recheck',q,8/(1+.18*d)))
                 continue
             if not c.n and (q not in self.tested or self.policy!="no_curiosity"):
-                options.append(Goal('inspect',q,12/(1+.22*d)))
-            elif self.policy not in ('no_curiosity','stale_signals','erase_all') and age>=55:
+                options.append(Goal('inspect',q,self.inspection_value(q)/(1+.22*d)))
+            elif self.policy not in ('no_curiosity','stale_signals','erase_all') and age>=self.verification:
                 options.append(Goal('verify',q,(4 if c.noise<.05 else 1.5)/(1+.22*d)))
             elif self.policy!='no_curiosity' and c.bonus('info')>.02:
-                options.append(Goal('learn',q,8*c.bonus('info')/(1+.22*d)))
+                options.append(Goal('learn',q,self.curiosity*c.bonus('info')/(1+.22*d)))
         for q in sorted(self.cells-self.visited):
             unknown=sum(r not in self.seen for r in adjacent(q))
             if unknown:

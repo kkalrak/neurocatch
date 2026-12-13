@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-one small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -62,6 +62,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 18 | When should the agent trust a prediction or collect more data? | [reflect.py](reflect.py) | [Decisions](reflect.csv), [trace](reflect_trace.csv), [matched budgets](reflect_shuffle.csv) |
 | 19 | Can an agent choose goals from local experience and abandon a failed goal? | [goals.py](goals.py) | [Goal selection](goals.csv) |
 | 20 | Can an agent survive changing controls and supply outages? | [organism.py](organism.py) | [Living island](organism.csv) |
+| 21 | Can selection improve survival on unseen islands? | [evolve.py](evolve.py) | [Populations](evolve.csv), [paired control](evolve_twins.csv) |
+
+## Generations
+
+Run **evolve.cmd** or **python evolve.py --watch**. Eight agents explore independent copies of one island. Press M to restart with another breeding policy, Right to finish a generation, Space to pause and R to restart. Each card shows energy and fitness. Gold outlines mark parental hints. The last round tests a new map without hints.
+
+![Eight descendants exploring the second generation](evolve_preview.png)
+
+Across six runs with four unseen islands each, 300-step survival was 143/192 for founders, 139/192 for random reproduction, 158/192 for selection and 171/192 for selection with parental hints during training. The last policy beat selection alone in two runs and tied in four. In 288 same-map training pairs, hints saved seven agents and cost three lives. These small experiments use hand-designed traits and fitness. Agents do not compete for resources.
 
 ## Living island
 
@@ -202,6 +211,7 @@ python continual.py
 python reflect.py
 python goals.py
 python organism.py
+python evolve.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -231,3 +241,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 19단계는 **goals.cmd**를 실행합니다. M은 같은 지도에서 정책 전환, R은 재시작, 오른쪽 화살표는 다음 지도, 스페이스는 일시 정지, Esc는 종료입니다.
 
 20단계는 **organism.cmd**로 실행합니다. 스페이스는 일시 정지, 오른쪽 화살표는 다른 지도 미리 보기, M은 정책 전환, S는 현재 실행을 주 저장 파일로 지정, Esc는 종료입니다.
+
+21단계는 **evolve.cmd**로 실행합니다. M으로 번식 방식을 바꾸고 방향키 오른쪽으로 다음 세대로 넘어갑니다.
