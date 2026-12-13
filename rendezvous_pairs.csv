@@ -1,0 +1,16 @@
+left,right,difference_pp,low95,high95,wins,ties,losses
+learned,unchecked,12.207,9.375,15.1855,66,57,5
+learned,silent,48.877,46.0938,51.5137,126,1,1
+learned,shuffled,65.332,61.1328,69.3848,128,0,0
+learned,plain,24.0234,20.8984,27.1484,110,8,10
+learned,oracle,-14.8926,-17.6758,-12.2559,0,47,81
+learned,solo,85.1074,82.3242,87.7441,128,0,0
+translated,foreign,46.6309,42.6758,50.5371,121,3,4
+echo,noise,13.0859,11.3281,14.9414,104,20,4
+echo,repeat,3.9551,3.2227,4.7363,68,60,0
+stale,stale_unchecked,43.1152,41.2109,45.0684,128,0,0
+learned,stale,11.3281,9.9121,12.7441,108,14,6
+reply,first,20.4102,18.7988,22.0215,124,3,1
+reply,shuffled_reply,29.6875,27.5879,31.7383,128,0,0
+reply,exact_reply,1.5137,0.9766,2.0996,28,99,1
+reply,exact_both,-13.8184,-16.3086,-11.5234,0,37,91

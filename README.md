@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-six small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-seven small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -68,6 +68,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 24 | Does needing a partner favor sharing energy? | [interlock.py](interlock.py) | [Power exchange](interlock.csv), [paired differences](interlock_pairs.csv) |
 | 25 | Can agents agree on the meanings of arbitrary signals? | [signals.py](signals.py) | [Trials](signals.csv), [learning](signals_learning.csv), [paired differences](signals_pairs.csv) |
 | 26 | Can a three-symbol message describe a new combination? | [grammar.py](grammar.py) | [Results](grammar.csv), [generations](grammar_learning.csv), [messages](grammar_messages.csv), [differences](grammar_pairs.csv) |
+| 27 | Can agents act on a message, check it and agree on a charging site? | [rendezvous.py](rendezvous.py) | [Missions](rendezvous.csv), [choices](rendezvous_choices.csv), [differences](rendezvous_pairs.csv) |
+
+## Rendezvous
+
+Run **rendezvous.cmd** or **python rendezvous.py --watch**. A scout and an operator must reach the same charging station and perform complementary tasks. The operator sees the learned message and can inspect a station on arrival. Only the viewer gets the full map overlay. Press **C** for two offers, **M** to compare conditions, **Left/Right** to change cases, **G** for the next team, **Space** to pause, **N** for one step and **R** to replay.
+
+![The operator at Lake checks the station and changes Charge to Move with one step left](rendezvous_preview.png)
+
+On the 2,048 held-out cases from experiment 26, teams completed 85.11% of single-target missions with learned messages and local inspection, versus 36.23% with local search alone. In a separate 12-step task, the scout offered two sites. Success was 70.56% with the operator's reply and 40.87% with a reply from a different case. The message models were frozen. Routing, inspection, site selection and the charging rules were hand-designed.
 
 ## Message structure and translation
 
@@ -264,6 +273,7 @@ python reciprocity.py
 python interlock.py
 python signals.py
 python grammar.py
+python rendezvous.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -305,3 +315,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 25단계는 **signals.cmd**로 실행합니다. 첫 집단의 6라운드에서 발신자가 보낸 기호와 수신자가 고른 스위치를 비교해 보세요. 스페이스로 멈추고 M을 누르면 같은 시험에서 신호를 차단하거나 뒤섞을 수 있습니다. T는 신뢰도, G는 다음 집단, 좌우 화살표는 시험 변경, R은 재시작, N은 한 라운드 진행, Esc는 종료입니다.
 
 26단계는 **grammar.cmd**로 실행합니다. 좌우 화살표는 새 조합 전환, M은 연결 비용 유무 전환, E는 번역 예시 수 변경, G는 다음 집단 쌍, R은 초기화, Esc는 종료입니다. 미리보기는 G를 세 번, 오른쪽 화살표를 두 번 누르면 볼 수 있습니다.
+
+27단계는 **rendezvous.cmd**로 실행합니다. C는 지정된 목표와 두 후보 중 선택 전환, M은 조건 비교, 좌우 화살표는 사례 변경, G는 다음 팀, 스페이스는 일시 정지, N은 한 스텝 진행, R은 재시작, Esc는 종료입니다. 첫 사례에서 C를 누르면 두 개체가 호수 충전소를 고르고 현장에서 동작을 수정합니다.
