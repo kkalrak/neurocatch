@@ -93,6 +93,8 @@ class Forager:
 
 
 class Commons:
+    agent_class = Forager
+
     def __init__(self, seed, population, mode):
         self.seed, self.mode, self.time = seed, mode, 0
         rng = random.Random(seed)
@@ -101,7 +103,7 @@ class Commons:
         self.sources = rng.sample(self.stations, 6)
         self.paths = {p: routes(p, island.cells) for p in sorted(island.cells)}
         starts = rng.sample(sorted(island.cells), N)
-        self.agents = [Forager(i, p, rng.randint(30, CAPACITY), population[i])
+        self.agents = [self.agent_class(i, p, rng.randint(30, CAPACITY), population[i])
                        for i, p in enumerate(starts)]
         self.ready = dict.fromkeys(self.sources, 0)
         self.log = []
@@ -297,23 +299,9 @@ TITLES = ('Selection', 'Random breeding', 'Founders', 'Watch only', 'Private exp
           'Always accurate', 'Always inverted', 'Ignore reputation')
 
 
-def panel(screen, world, paused):
-    screen.fill(BG)
-
-    def label(x, y, text, color=INK, size=22):
-        screen.blit(pg.font.Font(None, size).render(str(text), True, color), (x, y))
-
+def draw_island(screen, world, label):
     def tile(p):
         return pg.Rect(26 + 57*p[0], 103 + 57*p[1], 54, 54)
-
-    label(26, 22, 'NEUROCATCH    /    22', MINT, 24)
-    label(26, 49, 'Shared island', INK, 38)
-    label(318, 23, f'MAP  {world.seed}     /     STEP  {world.time:03d} of {LIMIT}', MUTED)
-    label(318, 50, TITLES[MODES.index(world.mode)], GOLD, 31)
-    state = 'FINISHED' if world.done() else 'PAUSED' if paused else 'LIVE'
-    label(688, 23, state, MINT)
-    label(688, 51, f'{sum(bool(a.energy) for a in world.agents)} of 8 alive', INK, 30)
-    label(880, 51, f'{world.contests} contested', MUTED, 26)
 
     for x in range(11):
         label(49 + 57*x, 86, x, MUTED, 16)
@@ -348,6 +336,24 @@ def panel(screen, world, paused):
             pg.draw.circle(screen, COLORS[i], center, radius)
             glyph = pg.font.Font(None, radius+7).render(str(i+1), True, BG)
             screen.blit(glyph, glyph.get_rect(center=center))
+
+
+def panel(screen, world, paused):
+    screen.fill(BG)
+
+    def label(x, y, text, color=INK, size=22):
+        screen.blit(pg.font.Font(None, size).render(str(text), True, color), (x, y))
+
+    label(26, 22, 'NEUROCATCH    /    22', MINT, 24)
+    label(26, 49, 'Shared island', INK, 38)
+    label(318, 23, f'MAP  {world.seed}     /     STEP  {world.time:03d} of {LIMIT}', MUTED)
+    label(318, 50, TITLES[MODES.index(world.mode)], GOLD, 31)
+    state = 'FINISHED' if world.done() else 'PAUSED' if paused else 'LIVE'
+    label(688, 23, state, MINT)
+    label(688, 51, f'{sum(bool(a.energy) for a in world.agents)} of 8 alive', INK, 30)
+    label(880, 51, f'{world.contests} contested', MUTED, 26)
+
+    draw_island(screen, world, label)
 
     pg.draw.rect(screen, CARD, (676, 103, 380, 301), border_radius=14)
     for x, name in zip((695, 731, 877, 936, 994), ('ID', 'ENERGY', 'SEEN', 'TRUE', 'FALSE')):

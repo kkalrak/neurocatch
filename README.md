@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in twenty-two small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in twenty-three small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -64,6 +64,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 20 | Can an agent survive changing controls and supply outages? | [organism.py](organism.py) | [Living island](organism.csv) |
 | 21 | Can selection improve survival on unseen islands? | [evolve.py](evolve.py) | [Populations](evolve.csv), [paired control](evolve_twins.csv) |
 | 22 | Do observation and accurate reporting help competitors survive? | [social.py](social.py) | [Shared islands](social.csv), [paired differences](social_pairs.csv) |
+| 23 | Does remembering individual partners favor reciprocal sharing? | [reciprocity.py](reciprocity.py) | [Encounters](reciprocity.csv), [paired differences](reciprocity_pairs.csv) |
+
+## Partner memory
+
+Run **reciprocity.cmd** or **python reciprocity.py --watch**. Eight agents meet on four successive islands. Each matrix row shows one agent's trust in the agents named across the top. A negative score suppresses that sender's vote. A later local check can restore trust. M changes the condition and replays the series. Right finishes the current island, G loads the next group, R restarts, Space pauses and N advances one step.
+
+![Agent 3 verifies two reports from agent 5 and restores its trust score from minus two to zero on the third island](reciprocity_preview.png)
+
+In 192 new groups following a 64-group pilot, survival selection produced 33.09% survival versus 33.17% for random breeding. In 170 of 5,376 possible pairs under selection, both agents sent each other previously unknown information that the recipient later verified as correct. Random breeding yielded 162 such pairs. The results give no clear evidence that selection favored reciprocity. The trust update rule was fixed. Sending probabilities and accuracy could evolve without any reward for helping.
 
 ## Shared island
 
@@ -222,6 +231,7 @@ python goals.py
 python organism.py
 python evolve.py
 python social.py
+python reciprocity.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -255,3 +265,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 21단계는 **evolve.cmd**로 실행합니다. M으로 번식 방식을 바꾸고 방향키 오른쪽으로 다음 세대로 넘어갑니다.
 
 22단계는 **social.cmd**로 실행합니다. M은 같은 섬에서 실험 조건 전환, 오른쪽 화살표는 다음 섬, R은 재시작, 스페이스는 일시 정지, N은 한 스텝 진행, Esc는 종료입니다.
+
+23단계는 **reciprocity.cmd**로 실행합니다. 신뢰도 표의 행은 평가하는 개체, 열은 평가받는 개체입니다. M으로 조건을 바꾸면 첫 섬부터 다시 시작합니다. 오른쪽 화살표는 현재 섬을 끝까지 계산하고 다음 섬으로 넘어갑니다. G는 다음 집단, R은 재시작, 스페이스는 일시 정지, N은 한 스텝 진행, Esc는 종료입니다.
