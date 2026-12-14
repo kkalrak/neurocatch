@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-six small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-seven small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -78,6 +78,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 34 | Can selection and mutation improve the way learners combine predictions? | [forge.py](forge.py) | [Runs](forge.csv), [ancestry](forge_search.csv), [progress](forge_progress.csv), [differences](forge_pairs.csv) |
 | 35 | Can an arithmetic expression evolve into a useful weight update? | [formula.py](formula.py) | [Runs](formula.csv), [formulas](formula_search.csv), [progress](formula_progress.csv), [differences](formula_pairs.csv) |
 | 36 | Can a network drop connections and still predict accurately? | [wiring.py](wiring.py) | [Runs](wiring.csv), [networks](wiring_search.csv), [pruning](wiring_pruning.csv), [differences](wiring_pairs.csv), [timing](wiring_timing.csv) |
+| 37 | Can uncertainty guide where to spend extra computation? | [routing.py](routing.py) | [Runs](routing.csv), [allocation](routing_trace.csv), [differences](routing_pairs.csv), [timing](routing_timing.csv) |
+
+## Routing a fixed compute budget
+
+Run **routing.cmd** or **python routing.py --watch**. Eight tasks share four slots for extra computation each round. A blue dot is the base learner, and each green pair marks two additional learners. The base and final forecasts show the probability that B can pass. An asterisk marks a changed decision. The true carrier is shown only to the viewer.
+
+Press **D** for a correction on task 6 in round 60. Use **M** to change the allocation method, **G** for another set, **B/N** to step, **E** for the end, **Space** to pause and **R** to replay.
+
+![At round 60, the extra learners change the prediction on task 6 from B to A.](routing_preview.png)
+
+Across 512 test tasks the difficulty rule reached 77.50% accuracy, random allocation reached 76.69%, and a fixed pair reached 77.44%. All three used the same number of learner updates. The routing overhead made the conditional implementation slower than the fixed pair on this CPU. **python routing.py --timing** repeats the timing measurement.
 
 ## Searching for smaller networks
 
@@ -376,6 +387,7 @@ python strategy.py
 python forge.py
 python formula.py
 python wiring.py
+python routing.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -437,3 +449,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 35단계는 **formula.cmd**로 실행합니다. D로 첫 세트의 77번 공식을 보고 좌우 화살표로 세대를 바꿉니다. B와 N은 이전과 다음 관찰, M은 탐색 방법 비교, T는 시험 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 36단계는 **wiring.cmd**로 실행합니다. D로 시연 구조를 연 뒤 R로 연결을 제거하는 과정을 재생합니다. 좌우 화살표는 이전과 다음 단계, M은 구조 비교, G는 다음 세트, 스페이스는 일시 정지와 재생, Esc는 종료입니다.
+
+37단계는 **routing.cmd**로 실행합니다. D로 60회차의 예측 수정 장면을 보고 M으로 배분 방식을 비교합니다. G는 다음 세트, B와 N은 이전과 다음 회차, E는 마지막 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
