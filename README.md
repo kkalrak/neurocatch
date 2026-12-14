@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-four small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-five small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -76,6 +76,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 32 | Can a learner distinguish sensor errors from a change of rules? | [doubt.py](doubt.py) | [Runs](doubt.csv), [trace](doubt_trace.csv), [calibration](doubt_calibration.csv), [differences](doubt_pairs.csv) |
 | 33 | Can past errors teach a model when to change learning strategies? | [strategy.py](strategy.py) | [Runs](strategy.csv), [weights](strategy_trace.csv), [differences](strategy_pairs.csv) |
 | 34 | Can selection and mutation improve the way learners combine predictions? | [forge.py](forge.py) | [Runs](forge.csv), [ancestry](forge_search.csv), [progress](forge_progress.csv), [differences](forge_pairs.csv) |
+| 35 | Can an arithmetic expression evolve into a useful weight update? | [formula.py](formula.py) | [Runs](formula.csv), [formulas](formula_search.csv), [progress](formula_progress.csv), [differences](formula_pairs.csv) |
+
+## Evolving update formulas
+
+Run **formula.cmd** or **python formula.py --watch**. Press **D** for the first set's winning expression. The table shows how each learner's current weight and prediction for the observed sensor reading produce its next weight. Use **Left/Right** for generations, **B/N** to step through readings, **M** to compare searches, **T** for another task, **G** for another set, **Space** to pause and **R** to replay.
+
+![Formula 77 gives all six learners a small weight boost before multiplying by the probability assigned to the reading.](formula_preview.png)
+
+The search recombines arithmetic expressions and rejects invalid updates. The winning formulas reduced mean Brier score from 0.15212 in the first generation to 0.14868 in the eighth on 512 held-out tasks. Random expression search scored 0.14896. The paired interval includes zero. Tuning the experiment 34 update on the same six learners scored 0.14749, the lowest error in this comparison.
+
+We kept the formulas fixed for [512 fresh test tasks](formula_transfer.csv). The evolved formulas scored 0.14988 and the experiment 33 selector scored 0.14832. The [paired comparisons](formula_transfer_pairs.csv) again showed an improvement over the first generation and no clear advantage over random search.
 
 ## Evolving learning strategies
 
@@ -352,6 +363,7 @@ python causes.py
 python doubt.py
 python strategy.py
 python forge.py
+python formula.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -409,3 +421,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 33단계는 **strategy.cmd**로 실행합니다. D로 여섯 전략의 비중이 바뀌는 과정을 확인하고 J로 49회차에 돌아갈 수 있습니다. E는 마지막 회차, M은 방법 비교, 좌우 화살표는 과제 변경, G는 다음 세트, B와 N은 이전과 다음 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 34단계는 **forge.cmd**로 실행합니다. D로 첫 세트의 최종 후보를 보고 좌우 화살표로 세대를 바꿉니다. M은 탐색 방법 비교, T는 시험 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+35단계는 **formula.cmd**로 실행합니다. D로 첫 세트의 77번 공식을 보고 좌우 화살표로 세대를 바꿉니다. B와 N은 이전과 다음 관찰, M은 탐색 방법 비교, T는 시험 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
