@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-two small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-three small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -74,6 +74,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 30 | Can carriers learn passage rules by trying marked paths and apply them on new maps? | [rules.py](rules.py) | [Tasks](rules.csv), [practice](rules_learning.csv), [differences](rules_pairs.csv) |
 | 31 | Can changing one feature distinguish a cause from a correlated cue? | [causes.py](causes.py) | [Rules](causes.csv), [trials](causes_learning.csv), [tasks](causes_tasks.csv), [differences](causes_pairs.csv), [additional checks](causes_check.csv) |
 | 32 | Can a learner distinguish sensor errors from a change of rules? | [doubt.py](doubt.py) | [Runs](doubt.csv), [trace](doubt_trace.csv), [calibration](doubt_calibration.csv), [differences](doubt_pairs.csv) |
+| 33 | Can past errors teach a model when to change learning strategies? | [strategy.py](strategy.py) | [Runs](strategy.csv), [weights](strategy_trace.csv), [differences](strategy_pairs.csv) |
+
+## Learning to select strategies
+
+Run **strategy.cmd** or **python strategy.py --watch**. Six learners see the same noisy readings. They differ in how much old evidence they retain and how often they expect a sensor error. A trained selector estimates how well each will predict upcoming readings. It gives higher weights to learners with lower expected losses.
+
+Press **D** to see the weights across a full run. Use **J** for round 49, **E** for the end, **M** for other methods, **Left/Right** for another task, **G** for another set, **B/N** to step, **Space** to pause and **R** to replay.
+
+![The six colored bands show how the selector shifts weight toward faster forgetting after the noise and rule replacement rates increase.](strategy_preview.png)
+
+Across 512 test environments, the learned blend had a mean Brier score of 0.14880, where lower is better. Sticking with the training winner scored 0.15472. When environmental rates stayed constant, Bayesian averaging scored better than the learned blend. When the rates changed, the learned blend did better overall. The six strategies and the training objective were predefined. Training uses only noisy feedback.
 
 ## Uncertain readings
 
@@ -330,6 +341,7 @@ python synthesis.py
 python rules.py
 python causes.py
 python doubt.py
+python strategy.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -383,3 +395,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 31단계는 **causes.cmd**로 실행합니다. D를 눌러 Bars 하나를 바꾼 결과를 보고 N으로 다음 실험을 진행해 보세요. F는 관찰만 한 경우와 비교, H는 가설이 두 개 남은 사례, M은 실험 방식 변경, 좌우 화살표는 세트 변경, B는 이전 실험, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 32단계는 **doubt.cmd**로 실행합니다. D는 규칙을 수정한 장면, J는 규칙 변경 시점, C는 규칙이 유지되는 짝과의 비교, M은 방법 변경, 좌우 화살표는 다른 환경 쌍, B와 N은 이전과 다음 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+33단계는 **strategy.cmd**로 실행합니다. D로 여섯 전략의 비중이 바뀌는 과정을 확인하고 J로 49회차에 돌아갈 수 있습니다. E는 마지막 회차, M은 방법 비교, 좌우 화살표는 과제 변경, G는 다음 세트, B와 N은 이전과 다음 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
