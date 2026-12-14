@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-three small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-four small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -75,6 +75,15 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 31 | Can changing one feature distinguish a cause from a correlated cue? | [causes.py](causes.py) | [Rules](causes.csv), [trials](causes_learning.csv), [tasks](causes_tasks.csv), [differences](causes_pairs.csv), [additional checks](causes_check.csv) |
 | 32 | Can a learner distinguish sensor errors from a change of rules? | [doubt.py](doubt.py) | [Runs](doubt.csv), [trace](doubt_trace.csv), [calibration](doubt_calibration.csv), [differences](doubt_pairs.csv) |
 | 33 | Can past errors teach a model when to change learning strategies? | [strategy.py](strategy.py) | [Runs](strategy.csv), [weights](strategy_trace.csv), [differences](strategy_pairs.csv) |
+| 34 | Can selection and mutation improve the way learners combine predictions? | [forge.py](forge.py) | [Runs](forge.csv), [ancestry](forge_search.csv), [progress](forge_progress.csv), [differences](forge_pairs.csv) |
+
+## Evolving learning strategies
+
+Run **forge.cmd** or **python forge.py --watch**. Press **D** to see the first set's final leader. Use **Left/Right** to revisit earlier generations, **M** to compare searches, **T** to change the test task, **G** for the next set, **Space** to pause and **R** to replay. The upper chart tracks training loss. The lower chart shows how the current leader changes the weights of its four components on a held-out task.
+
+![Candidate 72 combines components 7, 10, 17 and 18. The white line marks the midpoint of test task 5.](forge_preview.png)
+
+Each candidate combines four learners and a rule for updating their weights. The search ranks candidates by how well they predict noisy readings. After eight generations, mean Brier score on 512 test tasks fell from 0.15040 for the first batch's winner to 0.14824. Random search with the same evaluation budget scored 0.14880, and the experiment 33 selector scored 0.14819. The paired intervals do not establish a clear advantage over either method.
 
 ## Learning to select strategies
 
@@ -342,6 +351,7 @@ python rules.py
 python causes.py
 python doubt.py
 python strategy.py
+python forge.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -397,3 +407,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 32단계는 **doubt.cmd**로 실행합니다. D는 규칙을 수정한 장면, J는 규칙 변경 시점, C는 규칙이 유지되는 짝과의 비교, M은 방법 변경, 좌우 화살표는 다른 환경 쌍, B와 N은 이전과 다음 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 33단계는 **strategy.cmd**로 실행합니다. D로 여섯 전략의 비중이 바뀌는 과정을 확인하고 J로 49회차에 돌아갈 수 있습니다. E는 마지막 회차, M은 방법 비교, 좌우 화살표는 과제 변경, G는 다음 세트, B와 N은 이전과 다음 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+34단계는 **forge.cmd**로 실행합니다. D로 첫 세트의 최종 후보를 보고 좌우 화살표로 세대를 바꿉니다. M은 탐색 방법 비교, T는 시험 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
