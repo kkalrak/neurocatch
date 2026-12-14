@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-one small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-two small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -73,6 +73,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 29 | Can a planner combine new moves with remembered sequences and recover from a blocked route? | [synthesis.py](synthesis.py) | [Tasks](synthesis.csv), [differences](synthesis_pairs.csv) |
 | 30 | Can carriers learn passage rules by trying marked paths and apply them on new maps? | [rules.py](rules.py) | [Tasks](rules.csv), [practice](rules_learning.csv), [differences](rules_pairs.csv) |
 | 31 | Can changing one feature distinguish a cause from a correlated cue? | [causes.py](causes.py) | [Rules](causes.csv), [trials](causes_learning.csv), [tasks](causes_tasks.csv), [differences](causes_pairs.csv), [additional checks](causes_check.csv) |
+| 32 | Can a learner distinguish sensor errors from a change of rules? | [doubt.py](doubt.py) | [Runs](doubt.csv), [trace](doubt_trace.csv), [calibration](doubt_calibration.csv), [differences](doubt_pairs.csv) |
+
+## Uncertain readings
+
+Run **doubt.cmd** or **python doubt.py --watch**. Press **D** to see the learner replace rule 3 with rule 28. Press **J** to revisit the first changed round and **N** to step forward. **C** switches to the paired stable world with the same sensor noise. Use **M** for other methods, **Left/Right** for another pair, **B** to step back, **Space** to pause and **R** to replay.
+
+![After a change in round 50, additional checks help the learner adopt rule 28 in round 60.](doubt_preview.png)
+
+The learner starts with 164 possible passage rules. Readings flip independently with a known probability of 10%. When no rule has at least 80% posterior probability, the learner can run one extra test, up to 24 per run. The graph shows the leading rule's probability after each round in green and prediction accuracy across 64 settings before each reading in blue.
+
+Across 128 changing worlds, adaptive checks confirmed the new rule within 20 rounds in 109 cases. A fixed schedule did so in 72 cases and no extra checks in 33. Confirmation required three consecutive rounds assigning at least 80% probability to the true rule. In the first 20 rounds after the change, the adaptive method misclassified 134 of 2,292 clean readings as errors.
 
 ## Testing causes
 
@@ -318,6 +329,7 @@ python bargain.py
 python synthesis.py
 python rules.py
 python causes.py
+python doubt.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -369,3 +381,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 30단계는 **rules.cmd**로 실행합니다. D를 누르면 B가 1번 표식의 통로를 지나지 못한 직후에 멈춥니다. F로 규칙표 갱신 여부를 바꾸고 N으로 한 행동씩 비교해 보세요. T는 연습 건너뛰기, M은 조건 비교, 좌우 화살표는 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 31단계는 **causes.cmd**로 실행합니다. D를 눌러 Bars 하나를 바꾼 결과를 보고 N으로 다음 실험을 진행해 보세요. F는 관찰만 한 경우와 비교, H는 가설이 두 개 남은 사례, M은 실험 방식 변경, 좌우 화살표는 세트 변경, B는 이전 실험, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+32단계는 **doubt.cmd**로 실행합니다. D는 규칙을 수정한 장면, J는 규칙 변경 시점, C는 규칙이 유지되는 짝과의 비교, M은 방법 변경, 좌우 화살표는 다른 환경 쌍, B와 N은 이전과 다음 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
