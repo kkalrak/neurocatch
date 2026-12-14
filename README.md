@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-five small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-six small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -77,6 +77,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 33 | Can past errors teach a model when to change learning strategies? | [strategy.py](strategy.py) | [Runs](strategy.csv), [weights](strategy_trace.csv), [differences](strategy_pairs.csv) |
 | 34 | Can selection and mutation improve the way learners combine predictions? | [forge.py](forge.py) | [Runs](forge.csv), [ancestry](forge_search.csv), [progress](forge_progress.csv), [differences](forge_pairs.csv) |
 | 35 | Can an arithmetic expression evolve into a useful weight update? | [formula.py](formula.py) | [Runs](formula.csv), [formulas](formula_search.csv), [progress](formula_progress.csv), [differences](formula_pairs.csv) |
+| 36 | Can a network drop connections and still predict accurately? | [wiring.py](wiring.py) | [Runs](wiring.csv), [networks](wiring_search.csv), [pruning](wiring_pruning.csv), [differences](wiring_pairs.csv), [timing](wiring_timing.csv) |
+
+## Searching for smaller networks
+
+Run **wiring.cmd** or **python wiring.py --watch**. Press **D** to see three learners share two paths into a prediction. Press **R** to replay the pruning steps or **Left/Right** to inspect each change. Use **M** to compare architectures, **G** for another set and **Space** to pause.
+
+![Learner 1 contributes both directly and through a mixer with learner 5. The network runs three of the six learners.](wiring_preview.png)
+
+The search can connect learners to the output directly or through up to two intermediate mixers. It scores the prediction of noisy readings and charges for active learners and connections. Across 512 test tasks, pruning reduced mean active learners from 3.89 to 3.20. Accuracy rounded to 78.11% for both networks. Exhaustive search over 177 direct networks used 2.94 learners on average and reached 78.22%.
+
+Run **python wiring.py --timing** to repeat the local speed measurement. The reported times include all 96 rounds for eight tasks in a batch. They exclude training, search and display work, and vary by hardware and system load.
 
 ## Evolving update formulas
 
@@ -364,6 +375,7 @@ python doubt.py
 python strategy.py
 python forge.py
 python formula.py
+python wiring.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -423,3 +435,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 34단계는 **forge.cmd**로 실행합니다. D로 첫 세트의 최종 후보를 보고 좌우 화살표로 세대를 바꿉니다. M은 탐색 방법 비교, T는 시험 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 35단계는 **formula.cmd**로 실행합니다. D로 첫 세트의 77번 공식을 보고 좌우 화살표로 세대를 바꿉니다. B와 N은 이전과 다음 관찰, M은 탐색 방법 비교, T는 시험 과제 변경, G는 다음 세트, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+36단계는 **wiring.cmd**로 실행합니다. D로 시연 구조를 연 뒤 R로 연결을 제거하는 과정을 재생합니다. 좌우 화살표는 이전과 다음 단계, M은 구조 비교, G는 다음 세트, 스페이스는 일시 정지와 재생, Esc는 종료입니다.
