@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-eight small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-nine small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -80,6 +80,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 36 | Can a network drop connections and still predict accurately? | [wiring.py](wiring.py) | [Runs](wiring.csv), [networks](wiring_search.csv), [pruning](wiring_pruning.csv), [differences](wiring_pairs.csv), [timing](wiring_timing.csv) |
 | 37 | Can uncertainty guide where to spend extra computation? | [routing.py](routing.py) | [Runs](routing.csv), [allocation](routing_trace.csv), [differences](routing_pairs.csv), [timing](routing_timing.csv) |
 | 38 | Do self-selected exploration goals help with later requests? | [frontier.py](frontier.py) | [Runs](frontier.csv), [exploration](frontier_exploration.csv), [goals](frontier_goals.csv), [progress](frontier_progress.csv), [differences](frontier_pairs.csv) |
+| 39 | Can route knowledge teach an agent which goals to pursue? | [motive.py](motive.py) | [Maps](motive.csv), [choices](motive_choices.csv), [tasks](motive_tasks.csv), [models](motive_models.csv), [training](motive_training.csv), [differences](motive_pairs.csv) |
+
+## Learning goal values
+
+Run **motive.cmd** or **python motive.py --watch**. The agent learns six weights for choosing goals. Its training score counts room pairs whose shortest distance is known with certainty. A verified route qualifies if opening every untested door would leave its length unchanged. Training uses only the doors tried during exploration. The two-stop requests are reserved for evaluation.
+
+![Two competing goals after a blocked door, with the learned scores for retrying room 28 or switching to room 19](motive_preview.png)
+
+Press **D** to see a retry and **F** to see a switch on the same map. The gold path shows the next plan. **E** reveals how many of 16 requests the agent completed after exploring. **M** changes the policy, **G** advances the map and **T** switches between ordinary maps and trees with a unique path between any two rooms. **B / N** step backward and forward, **Space** pauses or plays, **R** restarts and **Esc** closes the viewer.
+
+On 128 new ordinary maps, the first trained model certified 154.22 room pairs on average, compared with 123.00 for the fixed retry rule from experiment 38. It completed 72.85% of requests, close to the 73.14% obtained by simply rescoring after failure. Three independent training runs produced success rates from 65.14% to 72.85%. Run **python motive.py** to retrain all three models and regenerate the measurements.
 
 ## Self-directed exploration
 
@@ -400,6 +411,7 @@ python formula.py
 python wiring.py
 python routing.py
 python frontier.py
+python motive.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -465,3 +477,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 37단계는 **routing.cmd**로 실행합니다. D로 60회차의 예측 수정 장면을 보고 M으로 배분 방식을 비교합니다. G는 다음 세트, B와 N은 이전과 다음 회차, E는 마지막 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 38단계는 **frontier.cmd**로 실행합니다. D를 누르고 N을 세 번 누르면 막힌 문을 피해 35번 방에 도착합니다. T와 E로 탐험 기록을 사용한 과제 결과를 확인하고 C와 E로 기록이 없을 때와 비교하세요. 좌우 화살표로 과제를, M으로 탐험 방식을, G로 지도를 바꿉니다. B와 N은 한 걸음 뒤와 앞, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+39단계는 **motive.cmd**로 실행합니다. D는 목표를 유지하는 장면, F는 다른 목표로 바꾸는 장면입니다. E로 탐험을 마친 뒤의 과제 결과를 보고 M으로 전략을 비교하세요. G는 다음 지도, T는 일반 지도와 나무 구조 지도 전환, B와 N은 한 걸음 뒤와 앞, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.

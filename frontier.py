@@ -24,7 +24,7 @@ def edge(u, v):
     return min(u, v), max(u, v)
 
 
-def generate(rep):
+def generate(rep, loop_rate=.25):
     rng = random.Random(3800000+rep)
     links = list(DOORS)
     rng.shuffle(links)
@@ -36,7 +36,7 @@ def generate(rep):
         if a != b:
             groups = [a if x == b else x for x in groups]
             opened.add((u, v))
-        elif rng.random() < .25:
+        elif rng.random() < loop_rate:
             opened.add((u, v))
     return frozenset(opened)
 
@@ -351,15 +351,51 @@ def replay(rep, mode, case, cold):
     return Replay(rep, mode, case, cold, events, (a, b), budget, steps)
 
 
+def draw_map(screen, label, opened, blocked, pos, target, path):
+    def point(room):
+        return 85+94*(room % W), 184+84*(room//W)
+
+    label(48, 122, 'ROOM MAP', INK, 20)
+    for x, word, tint in [(194, 'Unknown', MUTED), (304, 'Open', MINT), (390, 'Blocked', PINK),
+                          (495, 'Goal', GOLD), (580, 'Agent', BLUE)]:
+        pg.draw.circle(screen, tint, (x, 129), 4)
+        label(x+11, 122, word, tint, 18)
+
+    for d in DOORS:
+        start, end = map(point, d)
+        if d in opened:
+            pg.draw.line(screen, MINT, start, end, 4)
+        elif d in blocked:
+            x, y = ((a+b)//2 for a, b in zip(start, end))
+            for dy in (-7, 7):
+                pg.draw.line(screen, PINK, (x-7, y-dy), (x+7, y+dy), 3)
+        else:
+            for j in range(3, 8):
+                xy = tuple(round(a+(b-a)*j/10) for a, b in zip(start, end))
+                pg.draw.circle(screen, (93, 111, 132), xy, 2)
+    for u, v in zip((pos,)+path, path):
+        x, y = point(u)
+        dx, dy = (b-a for a, b in zip((x, y), point(v)))
+        for j in range(3, 8):
+            pg.draw.circle(screen, GOLD, (round(x+dx*j/10), round(y+dy*j/10)), 3)
+    seen = {HOME}.union(*opened)
+    for v in ROOMS:
+        xy = point(v)
+        pg.draw.circle(screen, BLUE if v == pos else BG, xy, 21)
+        if v != pos:
+            pg.draw.circle(screen, MINT if v in seen else (69, 87, 108), xy, 21, 2)
+        if v == target:
+            pg.draw.circle(screen, GOLD, xy, 25, 3)
+        label(*xy, v+1, BG if v == pos else INK if v in seen else MUTED, 23, True)
+    return seen
+
+
 def panel(screen, episode, testing, tick, paused):
     screen.fill(BG)
 
     def label(x, y, text, color=INK, size=22, center=False):
         glyph = pg.font.Font(None, size).render(str(text), True, color)
         screen.blit(glyph, glyph.get_rect(center=(x, y)) if center else (x, y))
-
-    def point(room):
-        return 85+94*(room % W), 184+84*(room//W)
 
     trail = episode.events[:STEPS if testing else tick]
     opened, blocked = snapshot([] if testing and episode.cold else trail)
@@ -411,38 +447,7 @@ def panel(screen, episode, testing, tick, paused):
     for rect in [(24, 100, 686, 480), (726, 100, 390, 229),
                  (726, 345, 390, 235), (24, 596, 1092, 75)]:
         pg.draw.rect(screen, CARD, rect, border_radius=12)
-    label(48, 122, 'ROOM MAP', INK, 20)
-    for x, word, tint in [(194, 'Unknown', MUTED), (304, 'Open', MINT), (390, 'Blocked', PINK),
-                          (495, 'Goal', GOLD), (580, 'Agent', BLUE)]:
-        pg.draw.circle(screen, tint, (x, 129), 4)
-        label(x+11, 122, word, tint, 18)
-
-    for d in DOORS:
-        start, end = map(point, d)
-        if d in opened:
-            pg.draw.line(screen, MINT, start, end, 4)
-        elif d in blocked:
-            x, y = ((a+b)//2 for a, b in zip(start, end))
-            for dy in (-7, 7):
-                pg.draw.line(screen, PINK, (x-7, y-dy), (x+7, y+dy), 3)
-        else:
-            for j in range(3, 8):
-                xy = tuple(round(a+(b-a)*j/10) for a, b in zip(start, end))
-                pg.draw.circle(screen, (93, 111, 132), xy, 2)
-    for u, v in zip((pos,)+path, path):
-        x, y = point(u)
-        dx, dy = (b-a for a, b in zip((x, y), point(v)))
-        for j in range(3, 8):
-            pg.draw.circle(screen, GOLD, (round(x+dx*j/10), round(y+dy*j/10)), 3)
-    seen = {HOME}.union(*opened)
-    for v in ROOMS:
-        xy = point(v)
-        pg.draw.circle(screen, BLUE if v == pos else BG, xy, 21)
-        if v != pos:
-            pg.draw.circle(screen, MINT if v in seen else (69, 87, 108), xy, 21, 2)
-        if v == target:
-            pg.draw.circle(screen, GOLD, xy, 25, 3)
-        label(*xy, v+1, BG if v == pos else INK if v in seen else MUTED, 23, True)
+    seen = draw_map(screen, label, opened, blocked, pos, target, path)
 
     label(750, 122, 'CURRENT GOAL', MUTED, 19)
     label(750, 153, title, color, 34)
