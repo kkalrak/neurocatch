@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in forty small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in forty-one small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -82,6 +82,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 38 | Do self-selected exploration goals help with later requests? | [frontier.py](frontier.py) | [Runs](frontier.csv), [exploration](frontier_exploration.csv), [goals](frontier_goals.csv), [progress](frontier_progress.csv), [differences](frontier_pairs.csv) |
 | 39 | Can route knowledge teach an agent which goals to pursue? | [motive.py](motive.py) | [Maps](motive.csv), [choices](motive_choices.csv), [tasks](motive_tasks.csv), [models](motive_models.csv), [training](motive_training.csv), [differences](motive_pairs.csv) |
 | 40 | Can past requests improve exploration when demand shifts? | [utility.py](utility.py) | [Maps](utility.csv), [tasks](utility_tasks.csv), [progress](utility_progress.csv), [differences](utility_pairs.csv) |
+| 41 | When should the agent compare and switch exploration strategies? | [selector.py](selector.py) | [Decisions](selector.csv), [tasks](selector_tasks.csv), [summary](selector_summary.csv), [differences](selector_pairs.csv) |
+
+## Choosing when to switch
+
+Run **selector.cmd** or **python selector.py --watch**. Before exploring each map, the agent chooses whether to ignore recent demand, follow it or favor the opposite side. It keeps separate scores for repeating, alternating and unclear destination patterns. It tries both alternatives on the same map when a pattern is new, performance drops to four wins or fewer, or a comparison is overdue.
+
+![The selector switches to the opposite side after observing higher scores for that strategy during alternating demand](selector_preview.png)
+
+Press **D** to see the switch on map 22. **B** shows the comparison that prompted it. **N** moves forward. Past scores are estimated wins out of eight before the current map. A dash in the last column means the strategy was not evaluated. Dots mark maps with extra comparisons. **M** changes method, **T** changes scenario and **G** advances to the next stream. **E** jumps to the end, **Space** pauses or plays, **R** restarts and **Esc** closes the viewer.
+
+In mixed conditions, selective comparison solved 75.93% of 15,360 requests. Comparing on every map reached 76.35%. Selective comparison used 44.9% fewer exploration runs. A hand-written rule based on the last two destination patterns reached 77.68% without extra runs. On maps with unpredictable demand, the highest observed success rate came from ignoring regional demand. Run **python selector.py** to regenerate the measurements.
 
 ## Adjusting exploration rewards
 
@@ -424,6 +435,7 @@ python routing.py
 python frontier.py
 python motive.py
 python utility.py
+python selector.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -493,3 +505,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 39단계는 **motive.cmd**로 실행합니다. D는 목표를 유지하는 장면, F는 다른 목표로 바꾸는 장면입니다. E로 탐험을 마친 뒤의 과제 결과를 보고 M으로 전략을 비교하세요. G는 다음 지도, T는 일반 지도와 나무 구조 지도 전환, B와 N은 한 걸음 뒤와 앞, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 40단계는 **utility.cmd**로 실행합니다. D를 누르면 수요가 동쪽으로 옮겨 간 뒤 탐험 점수가 바뀌는 장면이 나옵니다. B와 N으로 이전과 다음 지도를 보고 M으로 전략, T로 수요 변화 방식, G로 실험 묶음을 바꿉니다. E는 마지막 지도, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+41단계는 **selector.cmd**로 실행합니다. D는 22번째 지도의 전략 전환 장면입니다. B로 직전 비교 결과를 보고 N으로 다음 지도를 확인하세요. M은 선택 방식, T는 수요 변화 방식, G는 실험 묶음을 바꿉니다. E는 마지막 지도, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
