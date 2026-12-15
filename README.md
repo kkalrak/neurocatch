@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-nine small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in forty small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -81,6 +81,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 37 | Can uncertainty guide where to spend extra computation? | [routing.py](routing.py) | [Runs](routing.csv), [allocation](routing_trace.csv), [differences](routing_pairs.csv), [timing](routing_timing.csv) |
 | 38 | Do self-selected exploration goals help with later requests? | [frontier.py](frontier.py) | [Runs](frontier.csv), [exploration](frontier_exploration.csv), [goals](frontier_goals.csv), [progress](frontier_progress.csv), [differences](frontier_pairs.csv) |
 | 39 | Can route knowledge teach an agent which goals to pursue? | [motive.py](motive.py) | [Maps](motive.csv), [choices](motive_choices.csv), [tasks](motive_tasks.csv), [models](motive_models.csv), [training](motive_training.csv), [differences](motive_pairs.csv) |
+| 40 | Can past requests improve exploration when demand shifts? | [utility.py](utility.py) | [Maps](utility.csv), [tasks](utility_tasks.csv), [progress](utility_progress.csv), [differences](utility_pairs.csv) |
+
+## Adjusting exploration rewards
+
+Run **utility.cmd** or **python utility.py --watch**. On each new map the agent explores for 36 moves before seeing eight requests. It can replay each request twice, omitting west or east door records in turn. The change in wins adjusts the bonus for testing doors on that side of the next map.
+
+![Omitting east door records reduces successes from six to four and increases the next east bonus](utility_preview.png)
+
+Press **D** for the eighth map in the third stream. The agent still favors the west after demand moves east. Removing east records costs two wins, so the east bonus takes the lead on the next map. Press **N** to see it. The chart shows the east bonus minus the west bonus. **B / N** step between maps, **M** changes policy, **T** changes scenario, **G** advances the stream and **E** jumps to the end. **Space** pauses or plays, **R** restarts and **Esc** closes the viewer.
+
+Across 4,608 requests with shifting demand, using recent destination frequencies alone reached 79.51% success. Adjusting rewards by measured gains reached 75.09%, compared with 74.70% for the fixed experiment 39 model. The frequency rule needed no extra replays. With uniformly distributed requests, the fixed model had the highest observed success rate. Run **python utility.py** to regenerate the results from [the first saved model](motive_models.csv).
 
 ## Learning goal values
 
@@ -412,6 +423,7 @@ python wiring.py
 python routing.py
 python frontier.py
 python motive.py
+python utility.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -479,3 +491,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 38단계는 **frontier.cmd**로 실행합니다. D를 누르고 N을 세 번 누르면 막힌 문을 피해 35번 방에 도착합니다. T와 E로 탐험 기록을 사용한 과제 결과를 확인하고 C와 E로 기록이 없을 때와 비교하세요. 좌우 화살표로 과제를, M으로 탐험 방식을, G로 지도를 바꿉니다. B와 N은 한 걸음 뒤와 앞, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 39단계는 **motive.cmd**로 실행합니다. D는 목표를 유지하는 장면, F는 다른 목표로 바꾸는 장면입니다. E로 탐험을 마친 뒤의 과제 결과를 보고 M으로 전략을 비교하세요. G는 다음 지도, T는 일반 지도와 나무 구조 지도 전환, B와 N은 한 걸음 뒤와 앞, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+40단계는 **utility.cmd**로 실행합니다. D를 누르면 수요가 동쪽으로 옮겨 간 뒤 탐험 점수가 바뀌는 장면이 나옵니다. B와 N으로 이전과 다음 지도를 보고 M으로 전략, T로 수요 변화 방식, G로 실험 묶음을 바꿉니다. E는 마지막 지도, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.

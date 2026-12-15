@@ -54,6 +54,7 @@ class Learner(f.Explorer):
         self.weights = weights
         self.pending = None
         self.decisions = []
+        self.door_bonus = {}
 
     def select(self, remaining, failed=None):
         candidates = self.candidates(remaining)
@@ -79,6 +80,7 @@ class Learner(f.Explorer):
                 score += saving*min(len(f.routes(u, self.opened)[v])-1, 8)/8
             if keep and self.mode != 'neutral':
                 score += retry
+            score += self.door_bonus.get(door, 0.)
             key = score, self.preference[door]
             previous = best_keep if keep else best_new
             if previous is None or key > previous[0]:
@@ -117,13 +119,15 @@ class Learner(f.Explorer):
                 self.pending = chosen
 
 
-def explore(rep, maze, mode, weights):
+def explore(rep, maze, mode, weights, door_bonus=None):
     if mode in ('fixed', 'rescore'):
         policy = 'curious' if mode == 'fixed' else 'no_repair'
         return f.explore(rep, policy, maze)
     if mode == 'untrained':
         weights = (0.,)*len(FEATURES)
     agent = Learner(rep, mode, weights)
+    if door_bonus is not None:
+        agent.door_bonus = door_bonus
     for i in range(f.STEPS):
         dest, fresh = agent.act(f.STEPS-i)
         agent.observe(f.edge(agent.pos, dest) in maze, fresh, f.STEPS-i-1)
