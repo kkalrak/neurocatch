@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in thirty-seven small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in thirty-eight small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -79,6 +79,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 35 | Can an arithmetic expression evolve into a useful weight update? | [formula.py](formula.py) | [Runs](formula.csv), [formulas](formula_search.csv), [progress](formula_progress.csv), [differences](formula_pairs.csv) |
 | 36 | Can a network drop connections and still predict accurately? | [wiring.py](wiring.py) | [Runs](wiring.csv), [networks](wiring_search.csv), [pruning](wiring_pruning.csv), [differences](wiring_pairs.csv), [timing](wiring_timing.csv) |
 | 37 | Can uncertainty guide where to spend extra computation? | [routing.py](routing.py) | [Runs](routing.csv), [allocation](routing_trace.csv), [differences](routing_pairs.csv), [timing](routing_timing.csv) |
+| 38 | Do self-selected exploration goals help with later requests? | [frontier.py](frontier.py) | [Runs](frontier.csv), [exploration](frontier_exploration.csv), [goals](frontier_goals.csv), [progress](frontier_progress.csv), [differences](frontier_pairs.csv) |
+
+## Self-directed exploration
+
+Run **frontier.cmd** or **python frontier.py --watch**. The agent has 36 moves to explore before it learns which two rooms to visit in order. It scores possible discoveries and shortcuts using hand-written rules. It learns which doors work by trying them.
+
+![A blocked door from room 28 to room 35 prompts a new route through rooms 27 and 34](frontier_preview.png)
+
+Press **D** to see a blocked door, then **N** three times to follow the detour. Press **T** and **E** to see the result of the first map's third request with the full exploration memory. Press **C** and **E** to try the same request from an empty map. Both trials start in room 18. Use **Left / Right** to switch requests, **M** to change policy and **G** for the next map. **B / N** step backward and forward, **Space** plays or pauses, **R** restarts and **Esc** closes the viewer.
+
+Across 128 new maps and 2,048 requests, the agent completed 70.80% with both open and blocked doors in memory, 62.89% with blocked doors alone, 46.78% with open doors alone and 30.62% with no initial memory. It recovered 140 of 184 goals after trying other entrances. The test found no clear advantage to prioritizing those detours over selecting a fresh goal.
 
 ## Routing a fixed compute budget
 
@@ -388,6 +399,7 @@ python forge.py
 python formula.py
 python wiring.py
 python routing.py
+python frontier.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -451,3 +463,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 36단계는 **wiring.cmd**로 실행합니다. D로 시연 구조를 연 뒤 R로 연결을 제거하는 과정을 재생합니다. 좌우 화살표는 이전과 다음 단계, M은 구조 비교, G는 다음 세트, 스페이스는 일시 정지와 재생, Esc는 종료입니다.
 
 37단계는 **routing.cmd**로 실행합니다. D로 60회차의 예측 수정 장면을 보고 M으로 배분 방식을 비교합니다. G는 다음 세트, B와 N은 이전과 다음 회차, E는 마지막 회차, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+38단계는 **frontier.cmd**로 실행합니다. D를 누르고 N을 세 번 누르면 막힌 문을 피해 35번 방에 도착합니다. T와 E로 탐험 기록을 사용한 과제 결과를 확인하고 C와 E로 기록이 없을 때와 비교하세요. 좌우 화살표로 과제를, M으로 탐험 방식을, G로 지도를 바꿉니다. B와 N은 한 걸음 뒤와 앞, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
