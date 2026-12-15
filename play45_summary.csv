@@ -1,0 +1,5 @@
+phase,game,mode,metric,percent,wins,rounds,first8,last8,gap_final,controls,exact,pairs,early_pairs,late_pairs
+45,catch,learn,wins,68.16406,698,1024,86,225,32,11901,588,0,0,0
+45,catch,align,wins,31.15234,319,1024,37,106,18,11901,588,0,0,0
+45,ring,learn,wins,70.41016,721,1024,105,223,32,11895,581,0,0,0
+45,ring,align,wins,31.54297,323,1024,45,101,20,11895,581,0,0,0

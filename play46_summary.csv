@@ -1,0 +1,11 @@
+phase,game,mode,metric,percent,wins,rounds,first8,last8,gap_final,controls,exact,pairs,early_pairs,late_pairs
+46,catch,plan,wins,96.09375,738,768,226,256,32,8811,768,0,0,0
+46,catch,pursuit,wins,96.09375,738,768,226,256,32,8811,768,0,0,0
+46,catch,greedy,wins,44.14062,339,768,104,116,32,8811,768,0,0,0
+46,catch,track,wins,13.02083,100,768,33,29,32,8811,0,0,0,0
+46,catch,random,wins,11.71875,90,768,29,25,32,8811,768,0,0,0
+46,ring,plan,wins,96.74479,743,768,231,256,32,8826,768,0,0,0
+46,ring,pursuit,wins,96.74479,743,768,231,256,32,8826,768,0,0,0
+46,ring,greedy,wins,84.63542,650,768,199,228,32,8826,768,0,0,0
+46,ring,track,wins,60.02604,461,768,139,159,32,8826,0,0,0,0
+46,ring,random,wins,20.44271,157,768,57,51,32,8826,768,0,0,0

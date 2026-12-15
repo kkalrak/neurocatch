@@ -1,0 +1,7 @@
+phase,game,mode,metric,percent,wins,rounds,first8,last8,gap_final,controls,exact,pairs,early_pairs,late_pairs
+47,catch,reload,wins,95.11719,487,512,231,256,32,5754,512,0,0,0
+47,catch,live,wins,95.11719,487,512,231,256,32,5754,512,0,0,0
+47,catch,fresh,wins,44.53125,228,512,77,151,32,5754,191,0,0,0
+47,ring,reload,wins,94.92188,486,512,230,256,32,5739,512,0,0,0
+47,ring,live,wins,94.92188,486,512,230,256,32,5739,512,0,0,0
+47,ring,fresh,wins,62.69531,321,512,108,213,32,5739,187,0,0,0

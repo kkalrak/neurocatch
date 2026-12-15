@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in forty-two small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in forty-eight small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -84,6 +84,24 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 40 | Can past requests improve exploration when demand shifts? | [utility.py](utility.py) | [Maps](utility.csv), [tasks](utility_tasks.csv), [progress](utility_progress.csv), [differences](utility_pairs.csv) |
 | 41 | When should the agent compare and switch exploration strategies? | [selector.py](selector.py) | [Decisions](selector.csv), [tasks](selector_tasks.csv), [summary](selector_summary.csv), [differences](selector_pairs.csv) |
 | 42 | Can the agent learn its own strategy selection rules? | [induction.py](induction.py) | [Trees](induction_models.json), [pruning](induction_pruning.csv), [paths](induction_paths.csv), [decisions](induction.csv), [tasks](induction_tasks.csv), [summary](induction_summary.csv), [differences](induction_pairs.csv) |
+| 43 | Can one agent learn to play from pixels and feedback? | [play43.cmd](play43.cmd) | [Rounds](play43.csv), [summary](play43_summary.csv), [differences](play43_pairs.csv) |
+| 44 | Can it find its paddle and recover from reversed controls? | [play44.cmd](play44.cmd) | [Rounds](play44.csv), [summary](play44_summary.csv), [differences](play44_pairs.csv) |
+| 45 | Can it discover which final gap earns a win? | [play45.cmd](play45.cmd) | [Rounds](play45.csv), [summary](play45_summary.csv), [differences](play45_pairs.csv) |
+| 46 | Can it generate a sequence of key presses? | [play46.cmd](play46.cmd) | [Rounds](play46.csv), [summary](play46_summary.csv), [differences](play46_pairs.csv) |
+| 47 | Does learned memory survive a restart? | [play47.cmd](play47.cmd) | [Rounds](play47.csv), [summary](play47_summary.csv), [differences](play47_pairs.csv) |
+| 48 | When does transfer between games help or hurt? | [play48.cmd](play48.cmd) | [Rounds](play48.csv), [summary](play48_summary.csv), [differences](play48_pairs.csv) |
+
+## Learning to play from the screen
+
+Run **play43.cmd** to start without memory or **play48.cmd** to see transfer. On other platforms use **python playlab.py --phase 48 --watch**. The [learner](apprentice.py) receives a 160 × 160 image at each step. It knows the lane geometry, three available keys, round duration and how to read the result light. It infers which paddle it controls, what the keys do, where a hidden token will arrive and which final distance earns a win. The [simulator](playfield.py) and [evaluation harness](playlab.py) are separate.
+
+![Twin Dock replay with three paddles, the inferred key map and a planned sequence](play48_preview.png)
+
+Press **1–6** for experiments 43–48. **D** jumps to an example. **M** changes method, **G** switches games and **S** advances to the next seed. Use **Left / Right** for rounds, **B / N** for individual steps, **Space** to play or pause, **R** to replay, **E** to finish and **Esc** to exit. Colors and outlines marking the predicted lane and controlled paddle are added after the agent sees the image. Lane numbers start at zero.
+
+Press **P** to train and save 16 rounds, or run **python playlab.py --practice 32**. Practice alternates Catch and Ring every 16 rounds. It resumes from the local **play_memory.json** and saves after each completed round. The benchmark and normal replays use separate, reproducible sessions. **python playlab.py** rebuilds all six experiments. Add **--phase 48** for just one.
+
+Twin Dock requires consecutive successes on two gates. The controls work on alternate steps. In the first eight pairs per session, carrying memory over from Catch and Ring raised success from 26.95% to 85.94% when motion was unchanged. When the token accelerated out of sight, the same memory reduced success from 19.14% to 3.91%. Replacing contradicted predictions raised it to 31.64%. These tests cover related games with shared visual conventions and deterministic motion.
 
 ## Learning strategy rules
 
@@ -448,6 +466,7 @@ python motive.py
 python utility.py
 python selector.py
 python induction.py
+python playlab.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -521,3 +540,7 @@ The repository includes the simulator, starter models and raw measurements. No e
 41단계는 **selector.cmd**로 실행합니다. D는 22번째 지도의 전략 전환 장면입니다. B로 직전 비교 결과를 보고 N으로 다음 지도를 확인하세요. M은 선택 방식, T는 수요 변화 방식, G는 실험 묶음을 바꿉니다. E는 마지막 지도, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 42단계는 **induction.cmd**로 실행합니다. D는 수요 전환을 맞힌 장면, F는 같은 규칙으로 잘못 예측한 장면입니다. C로 41단계 규칙과 비교합니다. M은 모델, T는 수요 변화 방식, G는 실험 묶음을 바꿉니다. B와 N은 이전과 다음 지도, E는 마지막 지도, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+43~48단계는 **play43.cmd**부터 **play48.cmd**까지다. 숫자 1~6으로 단계 바꾼다. D는 예시, M은 학습 방식, G는 게임, S는 다음 세션이다. 좌우 화살표로 판을 바꾼다. B와 N으로 한 동작씩 본다. 스페이스는 정지·재생, R은 재시작, E는 마지막 장면, Esc는 종료다.
+
+**P**를 누르면 16판 훈련하고 **play_memory.json**에 저장한다. 다시 누르면 기억을 이어 쓴다. 일반 재생과 본시험은 개인 기억을 건드리지 않는다. 48단계에서 G로 가속 조건을 고른다. M으로 Transfer, Cold, Guard를 비교한다.

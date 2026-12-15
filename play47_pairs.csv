@@ -1,0 +1,5 @@
+phase,game,left,right,metric,difference_pp,low95,high95
+47,catch,reload,live,wins,0.0,0.0,0.0
+47,catch,reload,fresh,wins,50.58594,47.85156,53.32031
+47,ring,reload,live,wins,0.0,0.0,0.0
+47,ring,reload,fresh,wins,32.22656,27.92969,36.71875

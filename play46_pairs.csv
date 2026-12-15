@@ -1,0 +1,9 @@
+phase,game,left,right,metric,difference_pp,low95,high95
+46,catch,plan,pursuit,wins,0.0,0.0,0.0
+46,catch,plan,greedy,wins,51.95312,48.17708,55.85938
+46,catch,plan,track,wins,83.07292,81.38021,84.76562
+46,catch,plan,random,wins,84.375,82.03125,86.45833
+46,ring,plan,pursuit,wins,0.0,0.0,0.0
+46,ring,plan,greedy,wins,12.10938,7.16146,17.31771
+46,ring,plan,track,wins,36.71875,33.98438,39.45313
+46,ring,plan,random,wins,76.30208,73.95833,78.64583
