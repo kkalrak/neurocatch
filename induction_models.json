@@ -1,0 +1,754 @@
+{
+  "full": {
+    "arm": "demand",
+    "maps": 4320,
+    "wins": 25489,
+    "feature": "lag_1_6",
+    "cutoff": 0.2802734375,
+    "low": {
+      "arm": "fixed",
+      "maps": 2537,
+      "wins": 15061,
+      "feature": "lag_1_1",
+      "cutoff": -0.42578125,
+      "low": {
+        "arm": "opposite",
+        "maps": 976,
+        "wins": 5983,
+        "feature": "lag_4_6",
+        "cutoff": 0.0673828125,
+        "low": {
+          "arm": "fixed",
+          "maps": 480,
+          "wins": 2908,
+          "feature": "lag_2_6",
+          "cutoff": 0.03450520833333333,
+          "low": {
+            "arm": "opposite",
+            "maps": 257,
+            "wins": 1531,
+            "feature": "lag_6_1",
+            "cutoff": 0.560546875,
+            "low": {
+              "arm": "opposite",
+              "maps": 206,
+              "wins": 1223,
+              "feature": "lag_1_3",
+              "cutoff": -0.048828125,
+              "low": {
+                "arm": "opposite",
+                "maps": 161,
+                "wins": 963
+              },
+              "high": {
+                "arm": "demand",
+                "maps": 45,
+                "wins": 273
+              }
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 51,
+              "wins": 329
+            }
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 223,
+            "wins": 1409,
+            "feature": "focus_12",
+            "cutoff": 0.40885416666666663,
+            "low": {
+              "arm": "opposite",
+              "maps": 58,
+              "wins": 383
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 165,
+              "wins": 1044,
+              "feature": "lag_2_6",
+              "cutoff": 0.2099609375,
+              "low": {
+                "arm": "fixed",
+                "maps": 111,
+                "wins": 720
+              },
+              "high": {
+                "arm": "demand",
+                "maps": 54,
+                "wins": 327
+              }
+            }
+          }
+        },
+        "high": {
+          "arm": "opposite",
+          "maps": 496,
+          "wins": 3109,
+          "feature": "lag_5_3",
+          "cutoff": -0.5950520833333333,
+          "low": {
+            "arm": "fixed",
+            "maps": 50,
+            "wins": 311
+          },
+          "high": {
+            "arm": "opposite",
+            "maps": 446,
+            "wins": 2799
+          }
+        }
+      },
+      "high": {
+        "arm": "fixed",
+        "maps": 1561,
+        "wins": 9216,
+        "feature": "focus_12",
+        "cutoff": 0.29427083333333337,
+        "low": {
+          "arm": "demand",
+          "maps": 422,
+          "wins": 2584,
+          "feature": "focus_12",
+          "cutoff": 0.05989583333333333,
+          "low": {
+            "arm": "fixed",
+            "maps": 127,
+            "wins": 742,
+            "feature": "bias_2",
+            "cutoff": 0.015625,
+            "low": {
+              "arm": "opposite",
+              "maps": 76,
+              "wins": 432
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 51,
+              "wins": 313
+            }
+          },
+          "high": {
+            "arm": "demand",
+            "maps": 295,
+            "wins": 1854
+          }
+        },
+        "high": {
+          "arm": "fixed",
+          "maps": 1139,
+          "wins": 6743,
+          "feature": "lag_2_1",
+          "cutoff": -0.447265625,
+          "low": {
+            "arm": "demand",
+            "maps": 279,
+            "wins": 1674,
+            "feature": "bias_1",
+            "cutoff": 0.71875,
+            "low": {
+              "arm": "fixed",
+              "maps": 90,
+              "wins": 540,
+              "feature": "lag_5_3",
+              "cutoff": 0.030598958333333332,
+              "low": {
+                "arm": "fixed",
+                "maps": 48,
+                "wins": 296
+              },
+              "high": {
+                "arm": "opposite",
+                "maps": 42,
+                "wins": 260
+              }
+            },
+            "high": {
+              "arm": "demand",
+              "maps": 189,
+              "wins": 1153,
+              "feature": "lag_1_1",
+              "cutoff": 0.70703125,
+              "low": {
+                "arm": "demand",
+                "maps": 145,
+                "wins": 911
+              },
+              "high": {
+                "arm": "fixed",
+                "maps": 44,
+                "wins": 249
+              }
+            }
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 860,
+            "wins": 5116,
+            "feature": "lag_1_3",
+            "cutoff": -0.34635416666666663,
+            "low": {
+              "arm": "opposite",
+              "maps": 79,
+              "wins": 486
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 781,
+              "wins": 4654,
+              "feature": "focus_6",
+              "cutoff": 0.24479166666666669,
+              "low": {
+                "arm": "opposite",
+                "maps": 160,
+                "wins": 921
+              },
+              "high": {
+                "arm": "fixed",
+                "maps": 621,
+                "wins": 3750
+              }
+            }
+          }
+        }
+      }
+    },
+    "high": {
+      "arm": "demand",
+      "maps": 1783,
+      "wins": 10971,
+      "feature": "bias_6",
+      "cutoff": 0.6614583333333333,
+      "low": {
+        "arm": "demand",
+        "maps": 1281,
+        "wins": 8245,
+        "feature": "lag_2_6",
+        "cutoff": 0.0869140625,
+        "low": {
+          "arm": "fixed",
+          "maps": 53,
+          "wins": 309
+        },
+        "high": {
+          "arm": "demand",
+          "maps": 1228,
+          "wins": 7977,
+          "feature": "lag_3_6",
+          "cutoff": 0.32259114583333337,
+          "low": {
+            "arm": "demand",
+            "maps": 1163,
+            "wins": 7609
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 65,
+            "wins": 392
+          }
+        }
+      },
+      "high": {
+        "arm": "fixed",
+        "maps": 502,
+        "wins": 2850,
+        "feature": "bias_12",
+        "cutoff": 0.08072916666666666,
+        "low": {
+          "arm": "opposite",
+          "maps": 178,
+          "wins": 1204
+        },
+        "high": {
+          "arm": "demand",
+          "maps": 324,
+          "wins": 1996,
+          "feature": "focus_12",
+          "cutoff": 0.4140625,
+          "low": {
+            "arm": "fixed",
+            "maps": 43,
+            "wins": 263
+          },
+          "high": {
+            "arm": "demand",
+            "maps": 281,
+            "wins": 1762,
+            "feature": "lag_6_6",
+            "cutoff": 0.40983072916666663,
+            "low": {
+              "arm": "demand",
+              "maps": 241,
+              "wins": 1558
+            },
+            "high": {
+              "arm": "opposite",
+              "maps": 40,
+              "wins": 232
+            }
+          }
+        }
+      }
+    }
+  },
+  "pruned": {
+    "arm": "demand",
+    "maps": 4320,
+    "wins": 25489,
+    "feature": "lag_1_6",
+    "cutoff": 0.2802734375,
+    "low": {
+      "arm": "fixed",
+      "maps": 2537,
+      "wins": 15061,
+      "feature": "lag_1_1",
+      "cutoff": -0.42578125,
+      "low": {
+        "arm": "opposite",
+        "maps": 976,
+        "wins": 5983,
+        "feature": "lag_4_6",
+        "cutoff": 0.0673828125,
+        "low": {
+          "arm": "fixed",
+          "maps": 480,
+          "wins": 2908,
+          "feature": "lag_2_6",
+          "cutoff": 0.03450520833333333,
+          "low": {
+            "arm": "opposite",
+            "maps": 257,
+            "wins": 1531,
+            "feature": "lag_6_1",
+            "cutoff": 0.560546875,
+            "low": {
+              "arm": "opposite",
+              "maps": 206,
+              "wins": 1223,
+              "feature": "lag_1_3",
+              "cutoff": -0.048828125,
+              "low": {
+                "arm": "opposite",
+                "maps": 161,
+                "wins": 963
+              },
+              "high": {
+                "arm": "demand",
+                "maps": 45,
+                "wins": 273
+              }
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 51,
+              "wins": 329
+            }
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 223,
+            "wins": 1409,
+            "feature": "focus_12",
+            "cutoff": 0.40885416666666663,
+            "low": {
+              "arm": "opposite",
+              "maps": 58,
+              "wins": 383
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 165,
+              "wins": 1044
+            }
+          }
+        },
+        "high": {
+          "arm": "opposite",
+          "maps": 496,
+          "wins": 3109,
+          "feature": "lag_5_3",
+          "cutoff": -0.5950520833333333,
+          "low": {
+            "arm": "fixed",
+            "maps": 50,
+            "wins": 311
+          },
+          "high": {
+            "arm": "opposite",
+            "maps": 446,
+            "wins": 2799
+          }
+        }
+      },
+      "high": {
+        "arm": "fixed",
+        "maps": 1561,
+        "wins": 9216,
+        "feature": "focus_12",
+        "cutoff": 0.29427083333333337,
+        "low": {
+          "arm": "demand",
+          "maps": 422,
+          "wins": 2584
+        },
+        "high": {
+          "arm": "fixed",
+          "maps": 1139,
+          "wins": 6743,
+          "feature": "lag_2_1",
+          "cutoff": -0.447265625,
+          "low": {
+            "arm": "demand",
+            "maps": 279,
+            "wins": 1674
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 860,
+            "wins": 5116,
+            "feature": "lag_1_3",
+            "cutoff": -0.34635416666666663,
+            "low": {
+              "arm": "opposite",
+              "maps": 79,
+              "wins": 486
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 781,
+              "wins": 4654
+            }
+          }
+        }
+      }
+    },
+    "high": {
+      "arm": "demand",
+      "maps": 1783,
+      "wins": 10971,
+      "feature": "bias_6",
+      "cutoff": 0.6614583333333333,
+      "low": {
+        "arm": "demand",
+        "maps": 1281,
+        "wins": 8245,
+        "feature": "lag_2_6",
+        "cutoff": 0.0869140625,
+        "low": {
+          "arm": "fixed",
+          "maps": 53,
+          "wins": 309
+        },
+        "high": {
+          "arm": "demand",
+          "maps": 1228,
+          "wins": 7977,
+          "feature": "lag_3_6",
+          "cutoff": 0.32259114583333337,
+          "low": {
+            "arm": "demand",
+            "maps": 1163,
+            "wins": 7609
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 65,
+            "wins": 392
+          }
+        }
+      },
+      "high": {
+        "arm": "fixed",
+        "maps": 502,
+        "wins": 2850,
+        "feature": "bias_12",
+        "cutoff": 0.08072916666666666,
+        "low": {
+          "arm": "opposite",
+          "maps": 178,
+          "wins": 1204
+        },
+        "high": {
+          "arm": "demand",
+          "maps": 324,
+          "wins": 1996,
+          "feature": "focus_12",
+          "cutoff": 0.4140625,
+          "low": {
+            "arm": "fixed",
+            "maps": 43,
+            "wins": 263
+          },
+          "high": {
+            "arm": "demand",
+            "maps": 281,
+            "wins": 1762
+          }
+        }
+      }
+    }
+  },
+  "short": {
+    "arm": "demand",
+    "maps": 4320,
+    "wins": 25489,
+    "feature": "lag_1_1",
+    "cutoff": -0.302734375,
+    "low": {
+      "arm": "opposite",
+      "maps": 1356,
+      "wins": 8148,
+      "feature": "bias_1",
+      "cutoff": 0.59375,
+      "low": {
+        "arm": "fixed",
+        "maps": 110,
+        "wins": 672
+      },
+      "high": {
+        "arm": "opposite",
+        "maps": 1246,
+        "wins": 7493
+      }
+    },
+    "high": {
+      "arm": "demand",
+      "maps": 2964,
+      "wins": 17865,
+      "feature": "lag_1_1",
+      "cutoff": 0.27734375,
+      "low": {
+        "arm": "fixed",
+        "maps": 653,
+        "wins": 3815,
+        "feature": "focus_2",
+        "cutoff": 0.140625,
+        "low": {
+          "arm": "demand",
+          "maps": 240,
+          "wins": 1397,
+          "feature": "bias_1",
+          "cutoff": 0.03125,
+          "low": {
+            "arm": "fixed",
+            "maps": 112,
+            "wins": 651
+          },
+          "high": {
+            "arm": "demand",
+            "maps": 128,
+            "wins": 750
+          }
+        },
+        "high": {
+          "arm": "fixed",
+          "maps": 413,
+          "wins": 2443
+        }
+      },
+      "high": {
+        "arm": "demand",
+        "maps": 2311,
+        "wins": 14088
+      }
+    }
+  },
+  "shuffled": {
+    "arm": "demand",
+    "maps": 4320,
+    "wins": 25489,
+    "feature": "bias_1",
+    "cutoff": 0.71875,
+    "low": {
+      "arm": "demand",
+      "maps": 1934,
+      "wins": 11498,
+      "feature": "lag_1_3",
+      "cutoff": 0.376953125,
+      "low": {
+        "arm": "demand",
+        "maps": 1516,
+        "wins": 9084,
+        "feature": "lag_5_6",
+        "cutoff": 0.18522135416666669,
+        "low": {
+          "arm": "demand",
+          "maps": 1342,
+          "wins": 8121,
+          "feature": "bias_3",
+          "cutoff": 0.05208333333333333,
+          "low": {
+            "arm": "fixed",
+            "maps": 203,
+            "wins": 1241,
+            "feature": "lag_1_6",
+            "cutoff": -0.0003255208333333333,
+            "low": {
+              "arm": "demand",
+              "maps": 95,
+              "wins": 588
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 108,
+              "wins": 668
+            }
+          },
+          "high": {
+            "arm": "demand",
+            "maps": 1139,
+            "wins": 6905,
+            "feature": "lag_6_1",
+            "cutoff": -0.59375,
+            "low": {
+              "arm": "fixed",
+              "maps": 48,
+              "wins": 317
+            },
+            "high": {
+              "arm": "demand",
+              "maps": 1091,
+              "wins": 6607
+            }
+          }
+        },
+        "high": {
+          "arm": "fixed",
+          "maps": 174,
+          "wins": 989
+        }
+      },
+      "high": {
+        "arm": "fixed",
+        "maps": 418,
+        "wins": 2471,
+        "feature": "lag_1_1",
+        "cutoff": 0.51171875,
+        "low": {
+          "arm": "fixed",
+          "maps": 277,
+          "wins": 1653
+        },
+        "high": {
+          "arm": "demand",
+          "maps": 141,
+          "wins": 850
+        }
+      }
+    },
+    "high": {
+      "arm": "fixed",
+      "maps": 2386,
+      "wins": 14126,
+      "feature": "lag_6_6",
+      "cutoff": -0.5205078125,
+      "low": {
+        "arm": "demand",
+        "maps": 620,
+        "wins": 3666,
+        "feature": "lag_5_6",
+        "cutoff": -0.39485677083333337,
+        "low": {
+          "arm": "fixed",
+          "maps": 270,
+          "wins": 1615,
+          "feature": "lag_6_6",
+          "cutoff": -0.6266276041666667,
+          "low": {
+            "arm": "demand",
+            "maps": 100,
+            "wins": 604,
+            "feature": "lag_6_3",
+            "cutoff": -0.6627604166666667,
+            "low": {
+              "arm": "demand",
+              "maps": 56,
+              "wins": 353
+            },
+            "high": {
+              "arm": "fixed",
+              "maps": 44,
+              "wins": 256
+            }
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 170,
+            "wins": 1043,
+            "feature": "lag_4_3",
+            "cutoff": 0.12369791666666666,
+            "low": {
+              "arm": "fixed",
+              "maps": 126,
+              "wins": 794
+            },
+            "high": {
+              "arm": "demand",
+              "maps": 44,
+              "wins": 250
+            }
+          }
+        },
+        "high": {
+          "arm": "demand",
+          "maps": 350,
+          "wins": 2081,
+          "feature": "lag_1_1",
+          "cutoff": -0.58203125,
+          "low": {
+            "arm": "fixed",
+            "maps": 44,
+            "wins": 274
+          },
+          "high": {
+            "arm": "demand",
+            "maps": 306,
+            "wins": 1829
+          }
+        }
+      },
+      "high": {
+        "arm": "fixed",
+        "maps": 1766,
+        "wins": 10501,
+        "feature": "lag_4_3",
+        "cutoff": 0.6178385416666667,
+        "low": {
+          "arm": "fixed",
+          "maps": 1661,
+          "wins": 9890,
+          "feature": "focus_3",
+          "cutoff": 0.65625,
+          "low": {
+            "arm": "demand",
+            "maps": 180,
+            "wins": 1059
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 1481,
+            "wins": 8855
+          }
+        },
+        "high": {
+          "arm": "opposite",
+          "maps": 105,
+          "wins": 639,
+          "feature": "lag_4_3",
+          "cutoff": 0.6608072916666667,
+          "low": {
+            "arm": "opposite",
+            "maps": 61,
+            "wins": 377
+          },
+          "high": {
+            "arm": "fixed",
+            "maps": 44,
+            "wins": 279
+          }
+        }
+      }
+    }
+  }
+}

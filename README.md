@@ -2,7 +2,7 @@
 
 **Can an agent learn to predict its next observation from pixels and its own actions?**
 
-NeuroCatch explores that question in forty-one small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
+NeuroCatch explores that question in forty-two small, reproducible experiments. Start with a browser-based catching task, then try spiking motor control, homeostasis, structural plasticity, short-term planning and visual prediction in a 2D arcade simulator.
 
 [한국어 실험 보고서 · 방법, 결과 및 한계](EXPERIMENTS.ko.md) · [Raw prediction results](sense.csv)
 
@@ -83,6 +83,17 @@ Run each Python entry point with **--watch** for a live demo. Running it without
 | 39 | Can route knowledge teach an agent which goals to pursue? | [motive.py](motive.py) | [Maps](motive.csv), [choices](motive_choices.csv), [tasks](motive_tasks.csv), [models](motive_models.csv), [training](motive_training.csv), [differences](motive_pairs.csv) |
 | 40 | Can past requests improve exploration when demand shifts? | [utility.py](utility.py) | [Maps](utility.csv), [tasks](utility_tasks.csv), [progress](utility_progress.csv), [differences](utility_pairs.csv) |
 | 41 | When should the agent compare and switch exploration strategies? | [selector.py](selector.py) | [Decisions](selector.csv), [tasks](selector_tasks.csv), [summary](selector_summary.csv), [differences](selector_pairs.csv) |
+| 42 | Can the agent learn its own strategy selection rules? | [induction.py](induction.py) | [Trees](induction_models.json), [pruning](induction_pruning.csv), [paths](induction_paths.csv), [decisions](induction.csv), [tasks](induction_tasks.csv), [summary](induction_summary.csv), [differences](induction_pairs.csv) |
+
+## Learning strategy rules
+
+Run **induction.cmd** or **python induction.py --watch**. A decision tree learns when to follow recent demand, favor the opposite side or ignore regional demand. It learns from 4,320 maps logged in experiment 41. A separate 1,440 maps guide pruning. The frozen tree uses up to twelve past maps to select one strategy before any current requests appear.
+
+![A learned branch chooses the opposite side when six maps favor one side but twelve are balanced](induction_preview.png)
+
+Press **D** for a correctly anticipated switch and **F** for a false alarm on the same branch. **C** compares the pruned tree with the hand-written rule on the same map. The chart shows past demand. East is above the line and west is below. **H** in a path means the test exceeded its cutoff and **L** means it did not. Use **M** for models, **T** for scenarios, **G** for streams, **B / N** for adjacent maps, **Space** to pause or play, **E** for the end, **R** to restart and **Esc** to close.
+
+When demand switched every six maps, the learned tree completed 81.52% of requests and the hand-written rule completed 76.41%. With intervals varying from three to nine maps, the rates were 75.64% and 75.87%. Run **python induction.py** to rebuild the trees from [the experiment 41 task log](selector_tasks.csv) and evaluate them on fresh maps.
 
 ## Choosing when to switch
 
@@ -436,6 +447,7 @@ python frontier.py
 python motive.py
 python utility.py
 python selector.py
+python induction.py
 ~~~
 
 The repository includes the simulator, starter models and raw measurements. No external game installation, account or GPU is required. Results were collected on Windows with Python 3.14, pygame-ce 2.5.8 and NumPy 2.5.1. Rendering and numerical results can vary by platform.
@@ -507,3 +519,5 @@ The repository includes the simulator, starter models and raw measurements. No e
 40단계는 **utility.cmd**로 실행합니다. D를 누르면 수요가 동쪽으로 옮겨 간 뒤 탐험 점수가 바뀌는 장면이 나옵니다. B와 N으로 이전과 다음 지도를 보고 M으로 전략, T로 수요 변화 방식, G로 실험 묶음을 바꿉니다. E는 마지막 지도, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
 
 41단계는 **selector.cmd**로 실행합니다. D는 22번째 지도의 전략 전환 장면입니다. B로 직전 비교 결과를 보고 N으로 다음 지도를 확인하세요. M은 선택 방식, T는 수요 변화 방식, G는 실험 묶음을 바꿉니다. E는 마지막 지도, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
+
+42단계는 **induction.cmd**로 실행합니다. D는 수요 전환을 맞힌 장면, F는 같은 규칙으로 잘못 예측한 장면입니다. C로 41단계 규칙과 비교합니다. M은 모델, T는 수요 변화 방식, G는 실험 묶음을 바꿉니다. B와 N은 이전과 다음 지도, E는 마지막 지도, 스페이스는 일시 정지와 재생, R은 재시작, Esc는 종료입니다.
